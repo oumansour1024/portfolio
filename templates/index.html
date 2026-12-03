@@ -19,13 +19,15 @@
     <nav class="shell nav" aria-label="{{navigation}}">
       <a class="brand" href="#home"><span aria-hidden="true">{{initials}}</span> {{name}}</a>
       <ul class="nav-links desktop-links">{{links}}</ul>
-      <details class="mobile-menu">
-        <summary class="control">{{menu}}</summary>
-        <ul class="nav-links">{{links}}</ul>
-      </details>
-      <div class="preferences">
-        <a class="control language" href="{{alternate}}" hreflang="{{other}}" lang="{{other}}" aria-label="{{language}}"><span aria-hidden="true">{{otherUpper}}</span></a>
-        <button type="button" class="control theme" aria-pressed="false" aria-label="{{theme}}" title="{{theme}}" hidden><span aria-hidden="true">◐</span></button>
+      <div class="nav-controls">
+        <details class="mobile-menu">
+          <summary class="control">{{menu}}</summary>
+          <ul class="nav-links">{{links}}</ul>
+        </details>
+        <div class="preferences">
+          <a class="control language" href="{{alternate}}" hreflang="{{other}}" lang="{{other}}" aria-label="{{language}}"><span aria-hidden="true">{{otherUpper}}</span></a>
+          <button type="button" class="control theme" aria-pressed="false" aria-label="{{theme}}" title="{{theme}}" hidden><span aria-hidden="true">◐</span></button>
+        </div>
       </div>
     </nav>
   </header>

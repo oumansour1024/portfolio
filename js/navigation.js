@@ -24,7 +24,7 @@ export function initNavigation() {
   let scheduled = false;
   function updateCurrent() {
     scheduled = false;
-    const threshold = header.getBoundingClientRect().bottom + 35;
+    const threshold = header.getBoundingClientRect().bottom + 40;
     const positions = targets.map((target) => target.getBoundingClientRect().top);
     let active = positions.findLastIndex((position) => position <= threshold);
     if (active > 0 && positions[active] === positions[active - 1] && links[active].hash !== location.hash) {

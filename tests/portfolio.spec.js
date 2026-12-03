@@ -107,8 +107,16 @@ for (const width of [320, 375, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of ["./", "./en/"]) {
       await page.goto(path);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
+      await expect(page.locator(".theme")).toBeVisible();
+      const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      await expect.poll(overflow, path).toBeLessThanOrEqual(0);
+      if (width === 320) {
+        // System fonts have different metrics on Windows and Linux.
+        await page.addStyleTag({ content: ".nav .brand { font-size: 1.125rem; letter-spacing: normal; }" });
+        await expect.poll(overflow, path + " with wider header text").toBeLessThanOrEqual(0);
+        await page.locator(".mobile-menu summary").click();
+        await expect.poll(overflow, path + " with the menu open").toBeLessThanOrEqual(0);
+      }
     }
   });
 }

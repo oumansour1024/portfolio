@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{lang}}">
+<html lang="{{lang}}" data-palette="{{palette}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,15 +36,15 @@
       <div class="shell hero-grid">
         <div class="hero-copy">
           <p class="availability">{{availability}}</p>
-          <h1 id="name">{{name}}</h1>
+          <h1 id="name">{{givenNames}} <span class="hero-surname">{{surname}}</span></h1>
           <p class="role">{{role}}</p>
           <p class="intro">{{intro}}</p>
-          <div class="actions">
+          <div class="actions hero-actions">
             <a class="button primary" href="#projects">{{viewProjects}} <span aria-hidden="true">↓</span></a>
             {{cv}}
             <a class="button" href="#contact">{{contactMe}}</a>
           </div>
-          <div class="social">{{social}}</div>
+          <div class="social hero-social">{{social}}</div>
         </div>
         <aside class="diagram" aria-label="{{diagramTitle}}">
           <p class="diagram-title">{{diagramTitle}}</p>

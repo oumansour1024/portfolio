@@ -17,6 +17,10 @@ const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
 const tags = (items, assetBase) => items.map((item) =>
   '<li>' + toolIcon(item, assetBase) + '<span>' + escape(item) + '</span></li>').join("");
 const link = (href, text) => '<a href="' + escape(href) + '">' + escape(text) + '</a>';
+const palette = profile.palette ?? "orange";
+if (!["blue", "orange"].includes(palette)) {
+  throw new Error('Set "palette" to "blue" or "orange" in data/profile.json.');
+}
 const config = process.env.PORTFOLIO_SITE_URL;
 const base = config ? new URL(config) : null;
 if (base && (base.protocol !== "https:" || base.username || base.password || base.search || base.hash)) {
@@ -106,11 +110,14 @@ function page(lang) {
   };
   const other = lang === "en" ? "fr" : "en";
   const assetBase = lang === "en" ? "../" : "./";
+  const nameParts = profile.name.trim().split(/\s+/);
+  const surname = nameParts.pop();
   const navigation = (ids) => ids.map((id) => "<li>" + link("#" + id, copy.nav[id]) + "</li>").join("");
   const plain = {
-    ...copy, lang, assetBase, other, otherUpper: other.toUpperCase(),
+    ...copy, lang, palette, assetBase, other, otherUpper: other.toUpperCase(),
     alternate: other === "fr" ? "../" : "./en/",
-    name: profile.name, initials: profile.initials, address: profile.email, year
+    name: profile.name, givenNames: nameParts.join(" "), surname,
+    initials: profile.initials, address: profile.email, year
   };
   const html = {
     seo: metadata(copy, lang),
@@ -149,7 +156,7 @@ function page(lang) {
 
 const home = base?.pathname || "/";
 const missing = `<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="fr" data-palette="${palette}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>${escape(fr.notFound)}</title>
 <link rel="stylesheet" href="${escape(home)}css/style.css"></head>
 <body><main class="section shell"><h1>${escape(fr.notFound)}</h1><p>${escape(fr.notFoundText)}</p>

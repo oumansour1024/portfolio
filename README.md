@@ -14,6 +14,10 @@ npm run preview
 
 Ouvrir `http://127.0.0.1:4173/`. Le site publié est le contenu statique de `dist/`.
 
+### Changer la palette
+
+Dans `data/profile.json`, choisir `"palette": "orange"` ou `"palette": "blue"`, puis relancer `npm run build` et actualiser la page. La palette s’applique aux deux langues. Le bouton clair/sombre fonctionne avec chaque palette.
+
 ```sh
 npx playwright install chromium
 npm run lint

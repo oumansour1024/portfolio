@@ -139,9 +139,6 @@ function page(lang) {
       ? '<a class="button" download href="' + escape(assetBase + "documents/" + encodeURIComponent(cvFile)) + '">' +
         escape(copy.download) + '</a>'
       : cvUrl ? '<a class="button" href="' + escape(cvUrl.href) + '">' + escape(copy.viewCv) + '</a>' : "",
-    diagram: copy.diagram.map(([number, label, description]) =>
-      '<li><span aria-hidden="true">' + escape(number) + '</span><div><strong>' +
-      escape(label) + '</strong><small>' + escape(description) + '</small></div></li>').join(""),
     filterButtons: Object.entries(copy.categories).map(([id, label]) =>
       '<button type="button" class="control" data-filter="' + escape(id) + '" aria-pressed="' +
       (id === "all") + '">' + escape(label) + '</button>').join(""),

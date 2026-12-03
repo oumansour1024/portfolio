@@ -36,21 +36,37 @@
       <div class="shell hero-grid">
         <div class="hero-copy">
           <p class="availability">{{availability}}</p>
+          <p class="hero-greeting">{{greeting}}</p>
           <h1 id="name">{{givenNames}} <span class="hero-surname">{{surname}}</span></h1>
           <p class="role">{{role}}</p>
           <p class="intro">{{intro}}</p>
           <div class="actions hero-actions">
-            <a class="button primary" href="#projects">{{viewProjects}} <span aria-hidden="true">↓</span></a>
-            {{cv}}
+            <a class="button primary" href="#projects">{{viewProjects}} <span aria-hidden="true">↗</span></a>
             <a class="button" href="#contact">{{contactMe}}</a>
+            {{cv}}
           </div>
           <div class="social hero-social">{{social}}</div>
         </div>
-        <aside class="diagram" aria-label="{{diagramTitle}}">
-          <p class="diagram-title">{{diagramTitle}}</p>
-          <ol>{{diagram}}</ol>
-          <div class="diagram-grid" aria-hidden="true"></div>
-        </aside>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="editor-window">
+            <div class="editor-bar">
+              <span class="editor-dots"><i></i><i></i><i></i></span>
+              <span>building_the_future.py</span>
+            </div>
+            <ol class="editor-code">
+              <li><code><b>class</b> <em>Engineer</em>:</code></li>
+              <li><code>&nbsp; skills = [</code></li>
+              <li><code>&nbsp;&nbsp; <strong>"Data Engineering"</strong>,</code></li>
+              <li><code>&nbsp;&nbsp; <strong>"Artificial Intelligence"</strong>,</code></li>
+              <li><code>&nbsp;&nbsp; <strong>"Software Engineering"</strong></code></li>
+              <li><code>&nbsp; ]</code></li>
+              <li><code>&nbsp; <b>build</b>(<em>impact</em>=True)</code></li>
+            </ol>
+            <div class="editor-footer">{{editorCaption}}</div>
+          </div>
+          <span class="editor-chip editor-chip-data">{{editorData}} <b>↗</b></span>
+          <span class="editor-chip editor-chip-ai">{{editorAi}} <b>✳</b></span>
+        </div>
       </div>
     </section>
     <section class="section shell" id="projects" aria-labelledby="projects-title">

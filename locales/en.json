@@ -16,10 +16,11 @@
     "contact": "Contact"
   },
   "availability": "Final-year internship · 4–6 months",
+  "greeting": "Hello, I’m",
   "role": "Data Engineering, Software Engineering & AI",
   "intro": "I’m an M2SI master’s student at INSEA, building data platforms, applications and AI systems. I’m seeking a final-year internship in Morocco or internationally.",
-  "viewProjects": "View my projects",
-  "contactMe": "Contact me",
+  "viewProjects": "Explore my work",
+  "contactMe": "Get in touch",
   "download": "Download CV",
   "viewCv": "View CV",
   "email": "Send an email",
@@ -27,24 +28,9 @@
   "copied": "Email address copied.",
   "copyFailed": "Automatic copy is unavailable. You can select the address.",
   "top": "Back to top ↑",
-  "diagramTitle": "From data to application",
-  "diagram": [
-    [
-      "01",
-      "Data",
-      "Collect, structure and store"
-    ],
-    [
-      "02",
-      "Processing",
-      "Transform, analyse and retrieve"
-    ],
-    [
-      "03",
-      "Application",
-      "Present results in a user interface"
-    ]
-  ],
+  "editorCaption": "Turning ideas into solutions",
+  "editorData": "Data",
+  "editorAi": "AI",
   "projectsTitle": "Selected projects",
   "projectsIntro": "Data platforms, recommendation engines and document assistants.",
   "filters": "Filter projects",

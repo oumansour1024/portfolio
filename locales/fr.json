@@ -16,6 +16,7 @@
     "contact": "Contact"
   },
   "availability": "Stage PFE · 4 à 6 mois",
+  "greeting": "Bonjour, je suis",
   "role": "Data Engineering, génie logiciel et IA",
   "intro": "Étudiant en Master M2SI à l’INSEA, je développe des plateformes de données, des applications et des systèmes d’IA. Je recherche un stage de fin d’études au Maroc ou à l’international.",
   "viewProjects": "Voir mes projets",
@@ -27,24 +28,9 @@
   "copied": "Adresse copiée.",
   "copyFailed": "La copie automatique est indisponible. Vous pouvez sélectionner l’adresse.",
   "top": "Retour en haut ↑",
-  "diagramTitle": "De la donnée au produit",
-  "diagram": [
-    [
-      "01",
-      "Données",
-      "Collecter, structurer et stocker"
-    ],
-    [
-      "02",
-      "Traitement",
-      "Transformer, analyser et rechercher"
-    ],
-    [
-      "03",
-      "Application",
-      "Servir les résultats dans une interface"
-    ]
-  ],
+  "editorCaption": "Transformer les idées en solutions",
+  "editorData": "Data",
+  "editorAi": "IA",
   "projectsTitle": "Projets sélectionnés",
   "projectsIntro": "Plateformes de données, moteurs de recommandation et assistants documentaires.",
   "filters": "Filtrer les projets",

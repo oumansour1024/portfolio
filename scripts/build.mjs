@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { toolIcon } from "./tool-icons.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (path) => readFile(join(root, path), "utf8");
@@ -13,7 +14,8 @@ const [template, fr, en, profile, projects, skills, education] = await Promise.a
 const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
-const tags = (items) => items.map((item) => '<li>' + escape(item) + '</li>').join("");
+const tags = (items, assetBase) => items.map((item) =>
+  '<li>' + toolIcon(item, assetBase) + '<span>' + escape(item) + '</span></li>').join("");
 const link = (href, text) => '<a href="' + escape(href) + '">' + escape(text) + '</a>';
 const config = process.env.PORTFOLIO_SITE_URL;
 const base = config ? new URL(config) : null;
@@ -65,7 +67,7 @@ function metadata(copy, lang) {
   return [...(alternatives || []), ...og, ...twitter, structured].join("\n  ");
 }
 
-function card(project, copy) {
+function card(project, copy, assetBase) {
   const info = copy.projects[project.id];
   const fields = {
     problem: info.problem, solution: info.solution, architecture: info.architecture,
@@ -78,7 +80,7 @@ function card(project, copy) {
         <p class="project-label">${escape(info.label)}</p>
         <h3>${escape(info.name)}</h3>
         <p>${escape(info.description)}</p>
-        <ul class="tags">${tags(project.stack)}</ul>
+        <ul class="tags">${tags(project.stack, assetBase)}</ul>
         <details>
           <summary>${escape(copy.details)}</summary>
           <dl>${Object.entries(fields).filter(([, value]) => value).map(([key, value]) =>
@@ -125,10 +127,10 @@ function page(lang) {
     filterButtons: Object.entries(copy.categories).map(([id, label]) =>
       '<button type="button" class="control" data-filter="' + escape(id) + '" aria-pressed="' +
       (id === "all") + '">' + escape(label) + '</button>').join(""),
-    projects: projects.map((project) => card(project, copy)).join(""),
+    projects: projects.map((project) => card(project, copy, assetBase)).join(""),
     skills: Object.entries(skills).map(([id, tools]) =>
       '<article class="skill"><h3>' + escape(copy.skills[id]) + '</h3><ul class="tags">' +
-      tags(tools) + '</ul></article>').join(""),
+      tags(tools, assetBase) + '</ul></article>').join(""),
     education: education.map((id) => {
       const item = copy.education[id];
       return '<li>' + (item.period ? '<p class="period">' + escape(item.period) + '</p>' : "") +
@@ -165,7 +167,7 @@ const files = {
   "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     Object.values(urls ?? {}).map((url) => "<url><loc>" + escape(url) + "</loc></url>").join("") + "</urlset>\n"
 };
-const assets = ["js", "favicon.svg", "social-cover.png"];
+const assets = ["js", "icons", "favicon.svg", "social-cover.png"];
 if (profile.cv) {
   if (!/^documents\/[\w.-]+\.pdf$/i.test(profile.cv)) throw new Error("CV must be a PDF under documents/.");
   await mkdir(join(staging, "documents"), { recursive: true });

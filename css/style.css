@@ -251,7 +251,18 @@ button { font: inherit; cursor: pointer; }
 .project-content h3 + p { margin-top: 0.5rem; }
 .project-content a { display: block; margin-top: 0.65rem; font-weight: 650; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.33rem; margin-top: 0.85rem; }
-.tags li { padding: 0.22rem 0.53rem; border-radius: 0.33rem; background: var(--subtle); color: var(--muted); font-size: 0.81rem; }
+.tags li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.53rem;
+  border-radius: 0.33rem;
+  background: var(--subtle);
+  color: var(--muted);
+  font-size: 0.81rem;
+}
+.tag-icon { display: block; flex: none; color: var(--accent); }
+:root[data-theme="dark"] .tag-logo { padding: 1px; border-radius: 0.2rem; background: #fff; }
 details { margin-top: 0.9rem; border-top: 1px solid var(--line); }
 summary { min-height: 2.75rem; padding-block: 0.55rem; cursor: pointer; color: var(--accent); font-weight: 680; }
 dl { margin: 0.15rem 0 0; font-size: 0.92rem; }

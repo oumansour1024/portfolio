@@ -3,19 +3,88 @@ const profile = {
   firstName: "Abdellatif",
   lastName: "Oumansour",
   email: "af.oumansour@gmail.com",
-  github: "https://github.com/Abdellatif1011",
-  linkedin: "https://www.linkedin.com/"
+  github: "https://github.com/oumansour1024",
+  linkedin: "https://www.linkedin.com/in/abdellatifoumansour/"
 };
 profile.fullName = `${profile.firstName} ${profile.lastName}`;
 
 const skills = [
-  { icon: "⌘", title: "Data Engineering", tools: "Python · SQL · PostgreSQL · ETL/ELT · Data Warehousing · Airflow · dbt" },
-  { icon: "⌁", title: "AI & Machine Learning", tools: "Machine Learning · NLP · RAG · LangChain · Embeddings · Vector Databases" },
-  { icon: "⌘", title: "Software Engineering", tools: "Python · Java · JavaScript · TypeScript · FastAPI · Django · Spring" },
-  { icon: "▦", title: "Databases & Cloud", tools: "PostgreSQL · Oracle · Redis · Chroma · pgvector · Docker · Git" },
-  { icon: "◇", title: "Frontend & Mobile", tools: "HTML · CSS · React · Tailwind CSS · Flutter · Leaflet" },
-  { icon: "▤", title: "Analytics & Visualization", tools: "Power BI · Chart.js · Pandas · Matplotlib · Data Storytelling" }
+  { icon: "data", title: "Data Engineering", tools: "Python · SQL · PostgreSQL · ETL/ELT · Data Warehousing · Airflow · dbt · PySpark " },
+  { icon: "ai", title: "AI & Machine Learning", tools: "Machine Learning · NLP · RAG · LangChain · Embeddings · Vector Databases" },
+  { icon: "software", title: "Software Engineering", tools: "Python · Java · JavaScript · TypeScript · FastAPI · Django · Spring" },
+  { icon: "database", title: "Databases & Cloud", tools: "PostgreSQL · Oracle · Redis · Chroma · pgvector · Docker · Git" },
+  { icon: "frontend", title: "Frontend & Mobile", tools: "HTML · CSS · React · Tailwind CSS · Flutter · Leaflet" },
+  { icon: "analytics", title: "Analytics & Visualization", tools: "Power BI · Chart.js · Pandas · Matplotlib · Data Storytelling" }
 ];
+
+const deviconCdn = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/";
+const toolLogoFiles = {
+  Python: "python/python-original.svg",
+  PostgreSQL: "postgresql/postgresql-original.svg",
+  Airflow: "apacheairflow/apacheairflow-original.svg",
+  dbt: "https://devicons.io/devicons/icons/dbt.svg",
+  PySpark: "apachespark/apachespark-original.svg",
+  LangChain: "https://devicons.io/devicons/icons/langchain.svg",
+  Java: "java/java-original.svg",
+  JavaScript: "javascript/javascript-original.svg",
+  TypeScript: "typescript/typescript-original.svg",
+  FastAPI: "fastapi/fastapi-original.svg",
+  Django: "django/django-plain.svg",
+  Spring: "spring/spring-original.svg",
+  Oracle: "oracle/oracle-original.svg",
+  Redis: "redis/redis-original.svg",
+  Chroma: "https://devicons.io/devicons/icons/chroma.svg",
+  Docker: "docker/docker-original.svg",
+  Git: "git/git-original.svg",
+  HTML: "html5/html5-original.svg",
+  CSS: "css3/css3-original.svg",
+  React: "react/react-original.svg",
+  "Tailwind CSS": "tailwindcss/tailwindcss-original.svg",
+  Flutter: "flutter/flutter-original.svg",
+  "Chart.js": "chartjs/chartjs-original.svg",
+  Pandas: "pandas/pandas-original.svg",
+  Matplotlib: "matplotlib/matplotlib-original.svg"
+};
+
+const genericToolIconPaths = {
+  database: ["M3 6c0-1.7 4-3 9-3s9 1.3 9 3-4 3-9 3-9-1.3-9-3Z", "M3 6v12c0 1.7 4 3 9 3s9-1.3 9-3V6", "M3 12c0 1.7 4 3 9 3s9-1.3 9-3"],
+  pipeline: ["M4 7h5l2 3h9M4 17h5l2-3h9", "m17 7 3 3-3 3M17 11l3 3-3 3"],
+  warehouse: ["M3 10 12 4l9 6M5 10v10h14V10M9 20v-6h6v6"],
+  brain: ["M12 5a3 3 0 0 0-5.8 1A3.5 3.5 0 0 0 5 12a3.5 3.5 0 0 0 2 6.3A3 3 0 0 0 12 17M12 5a3 3 0 0 1 5.8 1A3.5 3.5 0 0 1 19 12a3.5 3.5 0 0 1-2 6.3A3 3 0 0 1 12 17M12 5v14"],
+  text: ["M4 5h16M4 10h12M4 15h16M4 20h9"],
+  search: ["M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15ZM16 16l5 5"],
+  vector: ["M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01", "M5 5l7 7 7-7M5 12l7 7 7-7"],
+  map: ["M3 6 8 3l8 3 5-3v15l-5 3-8-3-5 3V6Z", "M8 3v15M16 6v15"],
+  chart: ["M4 20V4M4 20h17M8 16v-4h3v4M14 16V8h3v8"],
+  presentation: ["M3 4h18v12H3zM12 16v5M8 21h8M7 12l3-3 3 2 4-4"]
+};
+
+const skillIconPaths = {
+  data: [
+    "M4 5.5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z",
+    "M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6",
+    "M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"
+  ],
+  ai: [
+    "M12 3v18M5 7l7 5 7-5M5 17l7-5 7 5",
+    "M5 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM21.5 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM13.5 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM5 18.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM21.5 18.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"
+  ],
+  software: [
+    "m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"
+  ],
+  database: [
+    "M4 5.5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z",
+    "M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"
+  ],
+  frontend: [
+    "M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Z",
+    "M3 9h18M7 6.5h.01M10 6.5h.01M8 13l-2 2 2 2M12 17l2-4"
+  ],
+  analytics: [
+    "M4 19V5M4 19h17",
+    "m7 15 4-4 3 2 5-6M16 7h3v3"
+  ]
+};
 
 const projects = [
   {
@@ -171,15 +240,71 @@ function makeExternalLink(label, href) {
   return link;
 }
 
+function addSvgIcon(container, paths, className) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  if (className) svg.setAttribute("class", className);
+  paths.forEach((pathData) => {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+  container.appendChild(svg);
+}
+
+function renderToolIcon(container, tool) {
+  const logoFile = toolLogoFiles[tool];
+  if (logoFile) {
+    const image = document.createElement("img");
+    image.src = logoFile.startsWith("https://") ? logoFile : `${deviconCdn}${logoFile}`;
+    image.alt = "";
+    image.setAttribute("aria-hidden", "true");
+    container.appendChild(image);
+    return;
+  }
+
+  const iconType = {
+    SQL: "database",
+    "ETL/ELT": "pipeline",
+    "Data Warehousing": "warehouse",
+    "Machine Learning": "brain",
+    NLP: "text",
+    RAG: "search",
+    Embeddings: "vector",
+    "Vector Databases": "database",
+    pgvector: "vector",
+    Leaflet: "map",
+    "Power BI": "chart",
+    "Data Storytelling": "presentation"
+  }[tool];
+  addSvgIcon(container, genericToolIconPaths[iconType], "skill-tool-svg");
+}
+
 function renderSkills() {
   const container = document.querySelector('[data-render="skills"]');
   container.replaceChildren();
 
   skills.forEach((skill) => {
     const card = appendContent(container, "article", "skill-card");
-    appendContent(card, "div", "skill-icon", skill.icon);
+    const icon = appendContent(card, "div", "skill-icon");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    skillIconPaths[skill.icon].forEach((pathData) => {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", pathData);
+      svg.appendChild(path);
+    });
+    icon.appendChild(svg);
     appendContent(card, "h3", "", skill.title);
-    appendContent(card, "p", "", skill.tools);
+    const toolList = appendContent(card, "div", "skill-tools");
+    skill.tools.split("·").map((tool) => tool.trim()).filter(Boolean).forEach((tool) => {
+      const item = appendContent(toolList, "span", "skill-tool", "");
+      const icon = appendContent(item, "span", "skill-tool-icon");
+      renderToolIcon(icon, tool);
+      item.appendChild(document.createTextNode(tool));
+    });
   });
 }
 

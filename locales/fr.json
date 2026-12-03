@@ -1,0 +1,135 @@
+{
+  "title": "Abdellatif Oumansour | Data Engineering, logiciel et IA",
+  "description": "Étudiant en Master M2SI à l’INSEA, Abdellatif Oumansour présente ses projets en data engineering, génie logiciel et IA. Recherche un stage PFE de 4 à 6 mois.",
+  "skip": "Aller au contenu",
+  "navigation": "Navigation principale",
+  "secondary": "Navigation de pied de page",
+  "menu": "Menu",
+  "language": "Version anglaise",
+  "theme": "Mode sombre",
+  "nav": {
+    "home": "Accueil",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "about": "À propos",
+    "education": "Formation",
+    "contact": "Contact"
+  },
+  "availability": "Stage PFE · 4 à 6 mois",
+  "role": "Data Engineering, génie logiciel et IA",
+  "intro": "Étudiant en Master M2SI à l’INSEA, je développe des plateformes de données, des applications et des systèmes d’IA. Je recherche un stage de fin d’études au Maroc ou à l’international.",
+  "viewProjects": "Voir mes projets",
+  "contactMe": "Me contacter",
+  "download": "Télécharger le CV",
+  "email": "Écrire un e-mail",
+  "copy": "Copier l’adresse",
+  "copied": "Adresse copiée.",
+  "copyFailed": "La copie automatique est indisponible. Vous pouvez sélectionner l’adresse.",
+  "top": "Retour en haut ↑",
+  "diagramTitle": "De la donnée au produit",
+  "diagram": [
+    [
+      "01",
+      "Données",
+      "Collecter, structurer et stocker"
+    ],
+    [
+      "02",
+      "Traitement",
+      "Transformer, analyser et rechercher"
+    ],
+    [
+      "03",
+      "Application",
+      "Servir les résultats dans une interface"
+    ]
+  ],
+  "projectsTitle": "Projets sélectionnés",
+  "projectsIntro": "Plateformes de données, moteurs de recommandation et assistants documentaires.",
+  "filters": "Filtrer les projets",
+  "categories": {
+    "all": "Tous",
+    "data": "Data Engineering",
+    "ai": "IA",
+    "software": "Génie logiciel",
+    "fullstack": "Full Stack"
+  },
+  "shown": "Projets affichés",
+  "empty": "Aucun projet dans cette catégorie.",
+  "details": "Fiche technique",
+  "problem": "Problématique",
+  "solution": "Solution",
+  "architecture": "Architecture",
+  "features": "Fonctionnalités",
+  "contribution": "Contributions",
+  "status": "Statut",
+  "unknownStatus": "Statut de livraison non confirmé",
+  "repository": "Code source",
+  "demo": "Voir la démo",
+  "projects": {
+    "sd": {
+      "label": "Plateforme de données · SIG",
+      "name": "SD-KECH",
+      "description": "Plateforme d’analyse socio-démographique de Marrakech réunissant des données publiques, des cartes et des tableaux de bord.",
+      "problem": "Explorer et comparer des indicateurs locaux dispersés entre différentes sources.",
+      "solution": "Réunir les données publiques dans une plateforme d’analyse géographique interactive.",
+      "architecture": "Django et Python pour l’application, PostgreSQL et PostGIS pour les données spatiales, Leaflet pour la cartographie.",
+      "features": "Cartographie interactive, visualisation d’indicateurs locaux et tableaux de bord."
+    },
+    "cine": {
+      "label": "IA · Recommandation",
+      "name": "CineMatch AI",
+      "description": "Moteur de recommandation de films et séries avec recherche sémantique et découverte conversationnelle.",
+      "problem": "Aider les utilisateurs à trouver des films et séries selon leurs goûts et leurs demandes.",
+      "solution": "Combiner une interface conversationnelle, une recherche sémantique et des suggestions personnalisées.",
+      "architecture": "Interface React, API FastAPI et composants LangChain, pgvector et Redis.",
+      "features": "Conversation, recherche sémantique et recommandations personnalisées.",
+      "contribution": "Projet réalisé en équipe. Répartition des contributions non documentée."
+    },
+    "doc": {
+      "label": "IA · Recherche documentaire",
+      "name": "IntelliDoc AI",
+      "description": "Assistant de questions-réponses qui retrouve et reclasse des passages de documents PDF avant de générer une réponse.",
+      "problem": "Retrouver une information précise dans un ensemble de documents PDF.",
+      "solution": "Utiliser la génération augmentée par récupération (RAG) pour interroger le contenu des PDF.",
+      "architecture": "Interface React, API FastAPI, recherche vectorielle avec Chroma et stockage PostgreSQL.",
+      "features": "Questions-réponses sur PDF, recherche sémantique et reclassement de passages."
+    }
+  },
+  "skillsTitle": "Compétences techniques",
+  "skillsIntro": "Technologies utilisées dans mes projets, mes travaux pratiques et ma formation.",
+  "skills": {
+    "languages": "Langages",
+    "data": "Data Engineering",
+    "databases": "Bases de données",
+    "ai": "Intelligence artificielle",
+    "software": "Génie logiciel",
+    "devops": "DevOps",
+    "analytics": "Analyse et visualisation"
+  },
+  "aboutTitle": "À propos",
+  "aboutText": "Mon parcours en mathématiques et informatique m’a conduit au Master Systèmes d’Information et Systèmes Intelligents (M2SI) à l’INSEA, à Rabat. Je m’intéresse à la conception de systèmes intelligents et aux plateformes qui rendent les données utilisables, de la modélisation à l’interface.",
+  "aboutGoal": "En stage de fin d’études, je souhaite contribuer à la conception de pipelines de données, de logiciels ou de fonctionnalités d’IA.",
+  "educationTitle": "Formation",
+  "education": {
+    "master": {
+      "name": "Master · Systèmes d’Information et Systèmes Intelligents",
+      "school": "INSEA · Rabat, Maroc",
+      "period": "2025–2027",
+      "description": "Ingénierie des données, génie logiciel, bases de données, apprentissage automatique et informatique décisionnelle."
+    },
+    "licence": {
+      "name": "Licence · Sciences Mathématiques et Informatiques",
+      "school": "Faculté des Sciences Semlalia · Marrakech",
+      "description": "Algorithmique, programmation, bases de données et développement logiciel."
+    },
+    "bac": {
+      "name": "Baccalauréat · Sciences Mathématiques B",
+      "description": "Formation scientifique et mathématique."
+    }
+  },
+  "contactTitle": "Parlons de votre projet",
+  "contactIntro": "Je suis disponible pour un stage PFE de 4 à 6 mois en data engineering, en génie logiciel ou en intelligence artificielle.",
+  "notFound": "Page introuvable",
+  "notFoundText": "Retrouvez le portfolio et ses projets depuis l’accueil."
+}

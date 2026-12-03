@@ -1,0 +1,135 @@
+{
+  "title": "Abdellatif Oumansour | Data Engineering, Software & AI",
+  "description": "Abdellatif Oumansour, an M2SI master's student at INSEA, shares projects in data engineering, software engineering and AI. Seeking a 4–6 month internship.",
+  "skip": "Skip to content",
+  "navigation": "Main navigation",
+  "secondary": "Footer navigation",
+  "menu": "Menu",
+  "language": "French version",
+  "theme": "Dark mode",
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "skills": "Skills",
+    "about": "About",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "availability": "Final-year internship · 4–6 months",
+  "role": "Data Engineering, Software Engineering & AI",
+  "intro": "I’m an M2SI master’s student at INSEA, building data platforms, applications and AI systems. I’m seeking a final-year internship in Morocco or internationally.",
+  "viewProjects": "View my projects",
+  "contactMe": "Contact me",
+  "download": "Download CV",
+  "email": "Send an email",
+  "copy": "Copy email address",
+  "copied": "Email address copied.",
+  "copyFailed": "Automatic copy is unavailable. You can select the address.",
+  "top": "Back to top ↑",
+  "diagramTitle": "From data to application",
+  "diagram": [
+    [
+      "01",
+      "Data",
+      "Collect, structure and store"
+    ],
+    [
+      "02",
+      "Processing",
+      "Transform, analyse and retrieve"
+    ],
+    [
+      "03",
+      "Application",
+      "Present results in a user interface"
+    ]
+  ],
+  "projectsTitle": "Selected projects",
+  "projectsIntro": "Data platforms, recommendation engines and document assistants.",
+  "filters": "Filter projects",
+  "categories": {
+    "all": "All",
+    "data": "Data Engineering",
+    "ai": "AI",
+    "software": "Software Engineering",
+    "fullstack": "Full Stack"
+  },
+  "shown": "Projects shown",
+  "empty": "No projects in this category.",
+  "details": "Technical overview",
+  "problem": "Problem",
+  "solution": "Solution",
+  "architecture": "Architecture",
+  "features": "Features",
+  "contribution": "Contributions",
+  "status": "Status",
+  "unknownStatus": "Delivery status unconfirmed",
+  "repository": "Source code",
+  "demo": "View demo",
+  "projects": {
+    "sd": {
+      "label": "Data platform · GIS",
+      "name": "SD-KECH",
+      "description": "A socio-demographic analytics platform for Marrakech combining public datasets, maps and dashboards.",
+      "problem": "Explore and compare local indicators scattered across different sources.",
+      "solution": "Bring public data into one platform for interactive geographic analysis.",
+      "architecture": "Django and Python for the application, PostgreSQL and PostGIS for spatial data, and Leaflet for maps.",
+      "features": "Interactive mapping, local indicator visualisation and dashboards."
+    },
+    "cine": {
+      "label": "AI · Recommendation",
+      "name": "CineMatch AI",
+      "description": "A movie and TV recommendation engine with semantic search and conversational discovery.",
+      "problem": "Help users find films and series based on their preferences and requests.",
+      "solution": "Combine a conversational interface with semantic search and personalised recommendations.",
+      "architecture": "React interface, FastAPI API and components using LangChain, pgvector and Redis.",
+      "features": "Conversational discovery, semantic search and personalised recommendations.",
+      "contribution": "Team project. Individual contributions are undocumented."
+    },
+    "doc": {
+      "label": "AI · Document retrieval",
+      "name": "IntelliDoc AI",
+      "description": "A question-answering assistant that retrieves and reranks passages from PDFs before generating an answer.",
+      "problem": "Find specific information across a collection of PDF documents.",
+      "solution": "Use retrieval-augmented generation (RAG) to answer questions about PDF contents.",
+      "architecture": "React interface, FastAPI API, Chroma vector search and PostgreSQL storage.",
+      "features": "PDF question answering, semantic search and passage reranking."
+    }
+  },
+  "skillsTitle": "Technical skills",
+  "skillsIntro": "Technologies used in my projects, coursework and practical assignments.",
+  "skills": {
+    "languages": "Languages",
+    "data": "Data Engineering",
+    "databases": "Databases",
+    "ai": "Artificial Intelligence",
+    "software": "Software Engineering",
+    "devops": "DevOps",
+    "analytics": "Analytics & Visualisation"
+  },
+  "aboutTitle": "About me",
+  "aboutText": "My background in mathematics and computer science led me to the master’s in Information Systems and Intelligent Systems (M2SI) at INSEA in Rabat. I’m interested in designing intelligent systems and platforms that make data usable, from modelling to the interface.",
+  "aboutGoal": "During my final-year internship, I’d like to contribute to data pipelines, software or AI features.",
+  "educationTitle": "Education",
+  "education": {
+    "master": {
+      "name": "Master’s · Information Systems and Intelligent Systems",
+      "school": "INSEA · Rabat, Morocco",
+      "period": "2025–2027",
+      "description": "Data engineering, software engineering, databases, machine learning and business intelligence."
+    },
+    "licence": {
+      "name": "Licence · Mathematics and Computer Science",
+      "school": "Faculté des Sciences Semlalia · Marrakech",
+      "description": "Algorithms, programming, databases and software development."
+    },
+    "bac": {
+      "name": "Baccalaureate · Mathematical Sciences B",
+      "description": "Science and mathematics studies."
+    }
+  },
+  "contactTitle": "Let’s discuss your project",
+  "contactIntro": "I’m available for a 4–6 month final-year internship in data engineering, software engineering or artificial intelligence.",
+  "notFound": "Page not found",
+  "notFoundText": "Visit the home page to find the portfolio and its projects."
+}

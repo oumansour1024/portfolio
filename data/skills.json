@@ -1,0 +1,56 @@
+{
+  "languages": [
+    "Python",
+    "Java",
+    "SQL",
+    "JavaScript",
+    "TypeScript"
+  ],
+  "data": [
+    "PySpark",
+    "Apache Airflow",
+    "ETL / ELT",
+    "Data Warehousing",
+    "dbt"
+  ],
+  "databases": [
+    "PostgreSQL",
+    "PostGIS",
+    "Oracle",
+    "Redis",
+    "Chroma",
+    "pgvector"
+  ],
+  "ai": [
+    "Machine Learning",
+    "NLP",
+    "RAG",
+    "LangChain",
+    "Embeddings",
+    "Vector Databases"
+  ],
+  "software": [
+    "FastAPI",
+    "Django",
+    "Spring",
+    "React",
+    "HTML",
+    "CSS",
+    "Tailwind CSS",
+    "Flutter",
+    "Leaflet"
+  ],
+  "devops": [
+    "Docker",
+    "Git",
+    "GitHub Actions",
+    "CI/CD"
+  ],
+  "analytics": [
+    "Pandas",
+    "Matplotlib",
+    "Power BI",
+    "Chart.js",
+    "Data Storytelling"
+  ]
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "sd",
+    "visual": "map",
+    "categories": [
+      "data",
+      "software",
+      "fullstack"
+    ],
+    "stack": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "PostGIS",
+      "Leaflet"
+    ],
+    "repository": "https://github.com/Abdellatif1011/sd_kech"
+  },
+  {
+    "id": "cine",
+    "visual": "cinema",
+    "categories": [
+      "ai",
+      "software",
+      "fullstack"
+    ],
+    "stack": [
+      "React",
+      "FastAPI",
+      "LangChain",
+      "pgvector",
+      "Redis"
+    ]
+  },
+  {
+    "id": "doc",
+    "visual": "document",
+    "categories": [
+      "ai",
+      "software",
+      "fullstack"
+    ],
+    "stack": [
+      "FastAPI",
+      "React",
+      "Chroma",
+      "PostgreSQL",
+      "RAG"
+    ]
+  }
+]

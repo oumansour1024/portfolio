@@ -1,0 +1,179 @@
+import { cp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const read = (path) => readFile(join(root, path), "utf8");
+const json = async (path) => JSON.parse(await read(path));
+const [template, fr, en, profile, projects, skills, education] = await Promise.all([
+  read("templates/index.html"), json("locales/fr.json"), json("locales/en.json"),
+  json("data/profile.json"), json("data/projects.json"), json("data/skills.json"), json("data/education.json")
+]);
+
+const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[char]);
+const tags = (items) => items.map((item) => '<li>' + escape(item) + '</li>').join("");
+const link = (href, text) => '<a href="' + escape(href) + '">' + escape(text) + '</a>';
+const config = process.env.PORTFOLIO_SITE_URL;
+const base = config ? new URL(config) : null;
+if (base && (base.protocol !== "https:" || base.username || base.password || base.search || base.hash)) {
+  throw new Error("PORTFOLIO_SITE_URL must be an HTTPS website URL without credentials, query or fragment.");
+}
+if (base) base.pathname = base.pathname.replace(/\/+$/, "") + "/";
+const urls = base && { fr: base.href, en: new URL("en/", base).href };
+const year = new Date().getFullYear();
+const sectionIds = ["projects", "skills", "about", "education", "contact"];
+
+const visuals = {
+  map: '<div class="map-grid"></div><i></i><i></i><i></i>',
+  cinema: '<div class="film"><span></span><span>▶</span><span></span></div>',
+  document: '<div class="paper"><span>PDF</span><i></i><i></i><i></i></div><div class="search-mark"></div>'
+};
+
+function metadata(copy, lang) {
+  const image = base && new URL("social-cover.png", base).href;
+  const values = {
+    "og:type": "website", "og:title": copy.title, "og:description": copy.description,
+    "og:locale": lang === "en" ? "en_US" : "fr_MA", "og:url": urls?.[lang],
+    "og:locale:alternate": lang === "en" ? "fr_MA" : "en_US",
+    "og:image": image, "og:image:width": image && "1200", "og:image:height": image && "630",
+    "og:image:alt": image && copy.title
+  };
+  const og = Object.entries(values).filter(([, value]) => value)
+    .map(([key, value]) => '<meta property="' + key + '" content="' + escape(value) + '">');
+  const twitter = [
+    '<meta name="twitter:card" content="' + (image ? "summary_large_image" : "summary") + '">',
+    '<meta name="twitter:title" content="' + escape(copy.title) + '">',
+    '<meta name="twitter:description" content="' + escape(copy.description) + '">'
+  ];
+  if (image) twitter.push('<meta name="twitter:image" content="' + escape(image) + '">');
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    description: copy.description,
+    sameAs: [profile.github, profile.linkedin],
+    ...(urls && { "@id": urls.fr + "#person", url: urls.fr })
+  };
+  const structured = '<script type="application/ld+json">' + JSON.stringify(person).replaceAll("<", "\\u003c") + '</script>';
+  const alternatives = urls && [
+    '<link rel="canonical" href="' + escape(urls[lang]) + '">',
+    ...Object.entries({ ...urls, "x-default": urls.fr }).map(([language, href]) =>
+      '<link rel="alternate" hreflang="' + language + '" href="' + escape(href) + '">')
+  ];
+  return [...(alternatives || []), ...og, ...twitter, structured].join("\n  ");
+}
+
+function card(project, copy) {
+  const info = copy.projects[project.id];
+  const fields = {
+    problem: info.problem, solution: info.solution, architecture: info.architecture,
+    features: info.features, contribution: info.contribution, status: info.status || copy.unknownStatus
+  };
+  return `
+    <article class="project" data-categories="${escape(project.categories.join(" "))}">
+      <div class="project-art ${escape(project.visual)}" aria-hidden="true">${visuals[project.visual]}</div>
+      <div class="project-content">
+        <p class="project-label">${escape(info.label)}</p>
+        <h3>${escape(info.name)}</h3>
+        <p>${escape(info.description)}</p>
+        <ul class="tags">${tags(project.stack)}</ul>
+        <details>
+          <summary>${escape(copy.details)}</summary>
+          <dl>${Object.entries(fields).filter(([, value]) => value).map(([key, value]) =>
+            "<dt>" + escape(copy[key]) + "</dt><dd>" + escape(value) + "</dd>").join("")}</dl>
+        </details>
+        ${project.repository ? link(project.repository, copy.repository + " ↗") : ""}
+        ${project.demo ? link(project.demo, copy.demo + " ↗") : ""}
+      </div>
+    </article>`;
+}
+
+function page(lang) {
+  const dictionary = lang === "en" ? en : fr;
+  const copy = {
+    ...fr, ...dictionary,
+    nav: { ...fr.nav, ...dictionary.nav },
+    categories: { ...fr.categories, ...dictionary.categories },
+    skills: { ...fr.skills, ...dictionary.skills },
+    projects: Object.fromEntries(projects.map(({ id }) =>
+      [id, { ...fr.projects[id], ...dictionary.projects?.[id] }])),
+    education: Object.fromEntries(education.map((id) =>
+      [id, { ...fr.education[id], ...dictionary.education?.[id] }]))
+  };
+  const other = lang === "en" ? "fr" : "en";
+  const assetBase = lang === "en" ? "../" : "./";
+  const navigation = (ids) => ids.map((id) => "<li>" + link("#" + id, copy.nav[id]) + "</li>").join("");
+  const plain = {
+    ...copy, lang, assetBase, other, otherUpper: other.toUpperCase(),
+    alternate: other === "fr" ? "../" : "./en/",
+    name: profile.name, address: profile.email, year
+  };
+  const html = {
+    seo: metadata(copy, lang),
+    links: navigation(sectionIds),
+    footerLinks: navigation(["projects", "about", "contact"]),
+    social: [link(profile.github, "GitHub ↗"), link(profile.linkedin, "LinkedIn ↗"),
+      link("mailto:" + profile.email, copy.email)].join(""),
+    cv: profile.cv
+      ? '<a class="button" download href="' + escape(assetBase + profile.cv) + '">' + escape(copy.download) + '</a>'
+      : "",
+    diagram: copy.diagram.map(([number, label, description]) =>
+      '<li><span aria-hidden="true">' + escape(number) + '</span><div><strong>' +
+      escape(label) + '</strong><small>' + escape(description) + '</small></div></li>').join(""),
+    filterButtons: Object.entries(copy.categories).map(([id, label]) =>
+      '<button type="button" class="control" data-filter="' + escape(id) + '" aria-pressed="' +
+      (id === "all") + '">' + escape(label) + '</button>').join(""),
+    projects: projects.map((project) => card(project, copy)).join(""),
+    skills: Object.entries(skills).map(([id, tools]) =>
+      '<article class="skill"><h3>' + escape(copy.skills[id]) + '</h3><ul class="tags">' +
+      tags(tools) + '</ul></article>').join(""),
+    education: education.map((id) => {
+      const item = copy.education[id];
+      return '<li>' + (item.period ? '<p class="period">' + escape(item.period) + '</p>' : "") +
+        '<h3>' + escape(item.name) + '</h3>' + (item.school ? '<p>' + escape(item.school) + '</p>' : "") +
+        '<p>' + escape(item.description) + '</p></li>';
+    }).join("")
+  };
+  return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+    if (Object.hasOwn(html, key)) return html[key];
+    if (typeof plain[key] !== "string" && typeof plain[key] !== "number") {
+      throw new Error("Missing template value: " + key);
+    }
+    return escape(plain[key]);
+  });
+}
+
+const home = base?.pathname || "/";
+const missing = `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>${escape(fr.notFound)}</title>
+<link rel="stylesheet" href="${escape(home)}css/style.css"></head>
+<body><main class="section shell"><h1>${escape(fr.notFound)}</h1><p>${escape(fr.notFoundText)}</p>
+<p lang="en">${escape(en.notFound)}. ${escape(en.notFoundText)}</p>
+<div class="actions">${link(home, "Accueil")}${link(home + "en/", "Home (English)")}</div></main></body></html>
+`;
+
+const staging = join(root, "dist-staging");
+await rm(staging, { recursive: true, force: true });
+await mkdir(join(staging, "en"), { recursive: true });
+const files = {
+  "index.html": page("fr"), "en/index.html": page("en"), "404.html": missing,
+  "robots.txt": "User-agent: *\nAllow: /\n" + (base ? "Sitemap: " + new URL("sitemap.xml", base).href + "\n" : ""),
+  "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+    Object.values(urls ?? {}).map((url) => "<url><loc>" + escape(url) + "</loc></url>").join("") + "</urlset>\n"
+};
+const assets = ["css", "js", "favicon.svg", "social-cover.png"];
+if (profile.cv) {
+  if (!/^documents\/[\w.-]+\.pdf$/i.test(profile.cv)) throw new Error("CV must be a PDF under documents/.");
+  await mkdir(join(staging, "documents"), { recursive: true });
+  assets.push(profile.cv);
+}
+await Promise.all([
+  ...Object.entries(files).map(([path, content]) => writeFile(join(staging, path), content)),
+  ...assets.map((path) => cp(join(root, path), join(staging, path), { recursive: true }))
+]);
+await rm(join(root, "dist"), { recursive: true, force: true });
+await rename(staging, join(root, "dist"));
+console.log("Static portfolio generated in dist/");

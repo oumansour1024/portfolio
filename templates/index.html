@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#f5f8fd">
+  {{seo}}
+  <link rel="icon" href="{{assetBase}}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{assetBase}}css/style.css">
+  <script src="{{assetBase}}js/preferences.js"></script>
+  <script type="module" src="{{assetBase}}js/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">{{skip}}</a>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="{{navigation}}">
+      <a class="brand" href="#home"><span aria-hidden="true">AO</span> {{name}}</a>
+      <button type="button" class="control menu" aria-expanded="false" aria-controls="primary-links" hidden>{{menu}}</button>
+      <ul class="nav-links" id="primary-links">{{links}}</ul>
+      <div class="preferences">
+        <a class="control language" href="{{alternate}}" hreflang="{{other}}" lang="{{other}}" aria-label="{{language}}"><span aria-hidden="true">{{otherUpper}}</span></a>
+        <button type="button" class="control theme" aria-pressed="false" aria-label="{{theme}}" title="{{theme}}" hidden><span aria-hidden="true">◐</span></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="name">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="availability">{{availability}}</p>
+          <h1 id="name">{{name}}</h1>
+          <p class="role">{{role}}</p>
+          <p class="intro">{{intro}}</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">{{viewProjects}} <span aria-hidden="true">↓</span></a>
+            {{cv}}
+            <a class="button" href="#contact">{{contactMe}}</a>
+          </div>
+          <div class="social">{{social}}</div>
+        </div>
+        <aside class="diagram" aria-label="{{diagramTitle}}">
+          <p class="diagram-title">{{diagramTitle}}</p>
+          <ol>{{diagram}}</ol>
+          <div class="diagram-grid" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">{{projectsTitle}}</h2>
+        <p>{{projectsIntro}}</p>
+      </div>
+      <div class="filters" role="group" aria-label="{{filters}}" hidden>{{filterButtons}}</div>
+      <p class="visually-hidden" id="project-count" role="status" data-prefix="{{shown}}"></p>
+      <div class="projects">{{projects}}</div>
+      <p id="project-empty" hidden>{{empty}}</p>
+    </section>
+    <section class="section band" id="skills" aria-labelledby="skills-title">
+      <div class="shell">
+        <div class="section-heading"><h2 id="skills-title">{{skillsTitle}}</h2><p>{{skillsIntro}}</p></div>
+        <div class="skills">{{skills}}</div>
+      </div>
+    </section>
+    <section class="section shell background" id="about" aria-labelledby="about-title">
+      <div class="about">
+        <h2 id="about-title">{{aboutTitle}}</h2>
+        <p>{{aboutText}}</p><p>{{aboutGoal}}</p>
+      </div>
+      <div id="education" class="education">
+        <h2>{{educationTitle}}</h2>
+        <ol class="timeline">{{education}}</ol>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div>
+          <h2 id="contact-title">{{contactTitle}}</h2>
+          <p>{{contactIntro}}</p>
+        </div>
+        <div class="contact-actions">
+          <a class="email" href="mailto:{{address}}">{{address}}</a>
+          <div class="actions">
+            <button type="button" class="button copy" data-success="{{copied}}" data-error="{{copyFailed}}" hidden>{{copy}}</button>{{cv}}
+          </div>
+          <p class="feedback" role="status"></p>
+          <div class="social">{{social}}</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>© <span id="year">{{year}}</span> {{name}}</span>
+    <nav aria-label="{{secondary}}"><ul>{{footerLinks}}</ul></nav>
+    <a href="#home">{{top}}</a>
+  </footer>
+</body>
+</html>

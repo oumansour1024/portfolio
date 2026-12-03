@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { toolIcon } from "./tool-icons.mjs";
@@ -17,6 +17,16 @@ const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
 const tags = (items, assetBase) => items.map((item) =>
   '<li>' + toolIcon(item, assetBase) + '<span>' + escape(item) + '</span></li>').join("");
 const link = (href, text) => '<a href="' + escape(href) + '">' + escape(text) + '</a>';
+const cv = profile.cv;
+const cvFile = typeof cv === "string" && /^documents\/([^/\\<>:"|?*\r\n]+\.pdf)$/i.exec(cv)?.[1];
+const cvUrl = typeof cv === "string" && !cvFile ? URL.parse(cv) : null;
+if (cv && !cvFile && (cvUrl?.protocol !== "https:" || cvUrl.username || cvUrl.password)) {
+  throw new Error("Set cv in data/profile.json to an HTTPS URL, a PDF path under documents/, or null.");
+}
+if (cvFile) {
+  const file = await lstat(join(root, "documents", cvFile));
+  if (!file.isFile()) throw new Error("CV must be a regular PDF file: " + cv);
+}
 const palette = profile.palette ?? "orange";
 if (!["blue", "orange"].includes(palette)) {
   throw new Error('Set "palette" to "blue" or "orange" in data/profile.json.');
@@ -125,9 +135,10 @@ function page(lang) {
     footerLinks: navigation(["projects", "about", "contact"]),
     social: [link(profile.github, "GitHub ↗"), link(profile.linkedin, "LinkedIn ↗"),
       link("mailto:" + profile.email, copy.email)].join(""),
-    cv: profile.cv
-      ? '<a class="button" download href="' + escape(assetBase + profile.cv) + '">' + escape(copy.download) + '</a>'
-      : "",
+    cv: cvFile
+      ? '<a class="button" download href="' + escape(assetBase + "documents/" + encodeURIComponent(cvFile)) + '">' +
+        escape(copy.download) + '</a>'
+      : cvUrl ? '<a class="button" href="' + escape(cvUrl.href) + '">' + escape(copy.viewCv) + '</a>' : "",
     diagram: copy.diagram.map(([number, label, description]) =>
       '<li><span aria-hidden="true">' + escape(number) + '</span><div><strong>' +
       escape(label) + '</strong><small>' + escape(description) + '</small></div></li>').join(""),
@@ -175,10 +186,9 @@ const files = {
     Object.values(urls ?? {}).map((url) => "<url><loc>" + escape(url) + "</loc></url>").join("") + "</urlset>\n"
 };
 const assets = ["js", "icons", "favicon.svg", "social-cover.png"];
-if (profile.cv) {
-  if (!/^documents\/[\w.-]+\.pdf$/i.test(profile.cv)) throw new Error("CV must be a PDF under documents/.");
+if (cvFile) {
   await mkdir(join(staging, "documents"), { recursive: true });
-  assets.push(profile.cv);
+  assets.push("documents/" + cvFile);
 }
 await Promise.all([
   ...Object.entries(files).map(([path, content]) => writeFile(join(staging, path), content)),

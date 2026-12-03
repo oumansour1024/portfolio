@@ -1,35 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of Abdellatif Oumansour">
-    <title>Abdellatif Oumansour | Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Abdellatif Oumansour — Data Engineering, Software Engineering and AI.">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Abdellatif Oumansour — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1><span>A</span>bdellatif <span>O</span>umansour</h1>
-        <p>Data Engineer | Software Engineer | AI Enthusiast</p>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Abdellatif Oumansour home"><span>AO</span><b>Abdellatif<span class="brand-dot">.</span></b></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#skills" data-i18n="navSkills">Skills</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#education" data-i18n="navEducation">Education</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">FR</button>
+      </div>
+    </nav>
+  </header>
 
-    <main>
-        <section>
-            <h2>About Me</h2>
-            <p>
-                I am a Master's student in Information Systems
-                and Intelligent Systems at INSEA, Morocco.
-            </p>
-        </section>
+  <main id="main">
+    <section class="hero section container" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span><span data-i18n="available">Open to PFE opportunities</span></div>
+        <p class="hero-kicker" data-i18n="hello">Hello, I'm</p>
+        <h1>Abdellatif<br><span>Oumansour</span></h1>
+        <h2 data-i18n="role">Data Engineer · Software Engineer · AI Enthusiast</h2>
+        <p class="hero-description" data-i18n="intro">I design and build data-driven applications, intelligent systems and reliable software solutions. Currently pursuing a Master's degree in Information Systems and Intelligent Systems at INSEA.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects" data-i18n="viewProjects">Explore my work <span>↗</span></a>
+          <a class="button button-secondary" href="#contact" data-i18n="getInTouch">Get in touch</a>
+        </div>
+        <div class="social-links">
+          <!-- Replace the # links with your real profile URLs. -->
+          <a href="https://github.com/Abdellatif1011" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="mailto:af.oumansour@gmail.com">Email ↗</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract technology illustration">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-card">
+          <div class="visual-card-top"><span></span><span></span><span></span><small>building_the_future.py</small></div>
+          <div class="code-lines">
+            <p><i>01</i> <b>class</b> <em>Engineer</em>:</p>
+            <p><i>02</i> &nbsp; skills = [</p>
+            <p><i>03</i> &nbsp;&nbsp; <strong>"Data Engineering"</strong>,</p>
+            <p><i>04</i> &nbsp;&nbsp; <strong>"Artificial Intelligence"</strong>,</p>
+            <p><i>05</i> &nbsp;&nbsp; <strong>"Software Engineering"</strong></p>
+            <p><i>06</i> &nbsp; ]</p>
+            <p><i>07</i> &nbsp; <b>build</b>(<em>impact=True</em>)</p>
+          </div>
+          <div class="visual-card-footer"><span class="pulse"></span> <span data-i18n="coding">Turning ideas into solutions</span></div>
+        </div>
+        <div class="floating-chip chip-top">DATA <b>↗</b></div>
+        <div class="floating-chip chip-bottom">AI <b>✳</b></div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span><small data-i18n="scroll">Scroll to discover</small></a>
+    </section>
 
-        <section>
-            <h2>My Projects</h2>
-            <p>Welcome to my portfolio!</p>
-        </section>
+    <section class="section section-soft" id="about">
+      <div class="container two-column">
+        <div class="section-heading">
+          <p class="section-label" data-i18n="aboutLabel">01 / ABOUT</p>
+          <h2 data-i18n="aboutTitle">Curious mind.<br><span>Builder's mindset.</span></h2>
+        </div>
+        <div class="about-content">
+          <p class="lead" data-i18n="aboutLead">I enjoy transforming complex problems into useful, well-engineered digital products.</p>
+          <p data-i18n="aboutText">My interests sit at the intersection of data engineering, software development and artificial intelligence. Through academic and personal projects, I have worked on data platforms, recommendation systems and document-based AI assistants — from backend design and databases to user-facing interfaces.</p>
+          <div class="about-facts">
+            <div><strong>INSEA</strong><span data-i18n="factSchool">Rabat, Morocco</span></div>
+            <div><strong>M2SI</strong><span data-i18n="factDegree">Master's programme</span></div>
+            <div><strong>4–6</strong><span data-i18n="factDuration">Months · PFE target</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section>
-            <h2>Contact</h2>
-            <p>Email: af.oumansour@gmail.com</p>
-        </section>
-    </main>
+    <section class="section container" id="skills">
+      <div class="section-heading centered">
+        <p class="section-label" data-i18n="skillsLabel">02 / TOOLKIT</p>
+        <h2 data-i18n="skillsTitle">Skills & technologies</h2>
+        <p data-i18n="skillsIntro">Tools I use to design, develop and deliver end-to-end solutions.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card"><div class="skill-icon">⌘</div><h3>Data Engineering</h3><p>Python · SQL · PostgreSQL · ETL/ELT · Data Warehousing · Airflow · dbt</p></article>
+        <article class="skill-card"><div class="skill-icon">⌁</div><h3>AI & Machine Learning</h3><p>Machine Learning · NLP · RAG · LangChain · Embeddings · Vector Databases</p></article>
+        <article class="skill-card"><div class="skill-icon">⌘</div><h3>Software Engineering</h3><p>Python · Java · JavaScript · TypeScript · FastAPI · Django · Spring</p></article>
+        <article class="skill-card"><div class="skill-icon">▦</div><h3>Databases & Cloud</h3><p>PostgreSQL · Oracle · Redis · Chroma · pgvector · Docker · Git</p></article>
+        <article class="skill-card"><div class="skill-icon">◇</div><h3>Frontend & Mobile</h3><p>HTML · CSS · React · Tailwind CSS · Flutter · Leaflet</p></article>
+        <article class="skill-card"><div class="skill-icon">▤</div><h3>Analytics & Visualization</h3><p>Power BI · Chart.js · Pandas · Matplotlib · Data Storytelling</p></article>
+      </div>
+      <p class="small-note" data-i18n="skillsNote">Note: Update this list to reflect the tools you can confidently discuss in an interview.</p>
+    </section>
+
+    <section class="section section-soft" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label" data-i18n="projectsLabel">03 / SELECTED WORK</p>
+          <h2 data-i18n="projectsTitle">Projects that solve problems.</h2>
+          <p data-i18n="projectsIntro">A selection of academic and personal projects combining engineering, data and AI.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card project-featured">
+            <div class="project-visual visual-map"><span class="visual-tag">DATA · GIS</span><div class="map-grid"></div><div class="map-pin pin-a"></div><div class="map-pin pin-b"></div><div class="map-pin pin-c"></div><div class="map-label">MARRAKECH<br><b>SD-KECH</b></div></div>
+            <div class="project-info"><div class="project-meta"><span>01</span><span>Data Platform · GIS</span></div><h3>SD-KECH</h3><p data-i18n="sdDesc">A socio-demographic analysis platform for Marrakech, combining public data, geospatial visualization and interactive dashboards to explore local indicators.</p><div class="tags"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>PostGIS</span><span>Leaflet</span></div><a class="text-link" href="https://github.com/Abdellatif1011/sd_kech" target="_blank" rel="noreferrer" data-i18n="sourceCode">View source code ↗</a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-visual visual-cinema"><span class="visual-tag">AI · RECOMMENDATION</span><div class="movie-stack"><span>✦</span><span>▶</span><span>✧</span></div><div class="cinema-caption">CINEMATCH<br><b>DISCOVER YOUR NEXT STORY</b></div></div>
+            <div class="project-info"><div class="project-meta"><span>02</span><span>AI · Recommender</span></div><h3>CineMatch AI</h3><p data-i18n="cineDesc">An AI-powered movie and series recommendation platform with conversational discovery, semantic search and personalized suggestions.</p><div class="tags"><span>React</span><span>FastAPI</span><span>LangChain</span><span>pgvector</span><span>Redis</span></div><span class="text-link muted" data-i18n="teamProject">Team project · Add repository link</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-visual visual-doc"><span class="visual-tag">GENERATIVE AI · RAG</span><div class="doc-sheet"><div></div><div></div><div></div><div></div><b>PDF</b></div><div class="doc-spark">✳</div><div class="doc-caption">INTELLIDOC<br><b>ASK. RETRIEVE. UNDERSTAND.</b></div></div>
+            <div class="project-info"><div class="project-meta"><span>03</span><span>AI · Document Assistant</span></div><h3>IntelliDoc</h3><p data-i18n="docDesc">A document question-answering assistant using retrieval-augmented generation, semantic search and reranking to help users explore PDF content.</p><div class="tags"><span>FastAPI</span><span>React</span><span>Chroma</span><span>PostgreSQL</span><span>RAG</span></div><span class="text-link muted" data-i18n="teamProject2">Project · Add repository link</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="education">
+      <div class="two-column">
+        <div class="section-heading"><p class="section-label" data-i18n="educationLabel">04 / BACKGROUND</p><h2 data-i18n="educationTitle">Education & journey</h2></div>
+        <div class="timeline">
+          <article class="timeline-item"><span class="timeline-dot"></span><p class="timeline-date">2025 — 2027</p><h3>Master — M2SI</h3><h4>INSEA · Rabat, Morocco</h4><p data-i18n="masterDesc">Information Systems and Intelligent Systems. Focus areas include data, software engineering, databases, machine learning and business intelligence.</p></article>
+          <article class="timeline-item"><span class="timeline-dot"></span><p class="timeline-date" data-i18n="licenceDate">Previous studies</p><h3 data-i18n="licenceTitle">Licence — SMI</h3><h4>Faculté des Sciences Semlalia · Marrakech</h4><p data-i18n="licenceDesc">Mathematics and Computer Science, with a foundation in algorithms, programming, databases and software development.</p></article>
+          <article class="timeline-item"><span class="timeline-dot"></span><p class="timeline-date" data-i18n="baccalaureateDate">Earlier studies</p><h3 data-i18n="baccalaureateTitle">Baccalauréat — Sciences Mathématiques B</h3><p data-i18n="baccalaureateDesc">Scientific and mathematical foundation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-inner"><div><p class="section-label">LET'S CONNECT</p><h2 data-i18n="ctaTitle">Have a data or AI challenge<br>in mind?</h2><p data-i18n="ctaText">I'm interested in meaningful projects, internships and opportunities to learn and contribute.</p></div><a class="button button-light" href="mailto:af.oumansour@gmail.com" data-i18n="contactMe">Contact me ↗</a></div>
+    </section>
+  </main>
+
+  <footer class="footer container" id="contact">
+    <div><a class="brand" href="#home"><span>AO</span><b>Abdellatif<span class="brand-dot">.</span></b></a><p data-i18n="footerText">Building useful things with data, software and AI.</p></div>
+    <div class="footer-contact"><a href="mailto:af.oumansour@gmail.com">af.oumansour@gmail.com</a><a href="https://github.com/Abdellatif1011" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Abdellatif Oumansour</span><a href="#home" data-i18n="backTop">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>

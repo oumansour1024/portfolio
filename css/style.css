@@ -1,14 +1,14 @@
 /* Typography */
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 :root {
-  --ink: #182235;
+  --ink: #1e293b;
   --muted: #687386;
-  --orange: #e8793e;
-  --orange-dark: #c95d27;
-  --paper: #fff;
+  --orange: #3b6998;
+  --orange-dark: #1b365d;
+  --paper: #f8fafc;
   --soft: #f5f7fb;
   --line: #e7ebf1;
-  --navy: #1d2b45;
+  --navy: #1b365d;
   --radius: 22px;
   --shadow: 0 18px 55px rgba(29, 43, 69, 0.09);
 }
@@ -116,9 +116,9 @@ a {
   align-items: center;
   gap: 9px;
   padding: 8px 13px;
-  background: #fff7f2;
-  color: #a84c22;
-  border: 1px solid #f8dfd0;
+  background: #eff6ff;
+  color: #3b6998;
+  border: 1px solid #dbeafe;
   border-radius: 30px;
   font-size: 12px;
   font-weight: 700;
@@ -182,7 +182,7 @@ a {
 .button-primary {
   background: var(--orange);
   color: white;
-  box-shadow: 0 9px 20px #e8793e30;
+  box-shadow: 0 9px 20px #3b699830;
 }
 .button-primary:hover {
   background: var(--orange-dark);
@@ -418,7 +418,7 @@ a {
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: #fff2e9;
+  background: #dbeafe;
   color: var(--orange);
   font-size: 20px;
 }
@@ -545,7 +545,7 @@ a {
   width: 65px;
   height: 95px;
   border-radius: 8px;
-  background: linear-gradient(145deg, #e8a16d, #6b486b);
+  background: linear-gradient(145deg, #6d9fc9, #3b5275);
   color: white;
   font-size: 25px;
   box-shadow: 0 12px 25px #10102055;
@@ -555,7 +555,7 @@ a {
   background: linear-gradient(145deg, #6e9eaa, #343c64);
 }
 .movie-stack span:nth-child(3) {
-  background: linear-gradient(145deg, #d6b16b, #874e5c);
+  background: linear-gradient(145deg, #8baecb, #425d80);
 }
 .cinema-caption,
 .doc-caption {
@@ -606,7 +606,7 @@ a {
   position: absolute;
   bottom: 12px;
   right: 12px;
-  color: #e8793e;
+  color: #3b6998;
   font-size: 11px;
 }
 .doc-spark {
@@ -728,7 +728,7 @@ a {
   gap: 30px;
 }
 .cta-inner .section-label {
-  color: #ffab7e;
+  color: #a9c7e4;
 }
 .cta-inner h2 {
   font-size: 37px;

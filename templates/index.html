@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="{{lang}}">
 <head>
   <meta charset="utf-8">
@@ -9,17 +9,20 @@
   <meta name="theme-color" content="#f5f8fd">
   {{seo}}
   <link rel="icon" href="{{assetBase}}favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{{assetBase}}css/style.css">
   <script src="{{assetBase}}js/preferences.js"></script>
+  <link rel="stylesheet" href="{{assetBase}}css/style.css">
   <script type="module" src="{{assetBase}}js/script.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">{{skip}}</a>
   <header class="site-header">
     <nav class="shell nav" aria-label="{{navigation}}">
-      <a class="brand" href="#home"><span aria-hidden="true">AO</span> {{name}}</a>
-      <button type="button" class="control menu" aria-expanded="false" aria-controls="primary-links" hidden>{{menu}}</button>
-      <ul class="nav-links" id="primary-links">{{links}}</ul>
+      <a class="brand" href="#home"><span aria-hidden="true">{{initials}}</span> {{name}}</a>
+      <ul class="nav-links desktop-links">{{links}}</ul>
+      <details class="mobile-menu">
+        <summary class="control">{{menu}}</summary>
+        <ul class="nav-links">{{links}}</ul>
+      </details>
       <div class="preferences">
         <a class="control language" href="{{alternate}}" hreflang="{{other}}" lang="{{other}}" aria-label="{{language}}"><span aria-hidden="true">{{otherUpper}}</span></a>
         <button type="button" class="control theme" aria-pressed="false" aria-label="{{theme}}" title="{{theme}}" hidden><span aria-hidden="true">◐</span></button>

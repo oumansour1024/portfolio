@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -108,7 +108,7 @@ function page(lang) {
   const plain = {
     ...copy, lang, assetBase, other, otherUpper: other.toUpperCase(),
     alternate: other === "fr" ? "../" : "./en/",
-    name: profile.name, address: profile.email, year
+    name: profile.name, initials: profile.initials, address: profile.email, year
   };
   const html = {
     seo: metadata(copy, lang),
@@ -142,11 +142,11 @@ function page(lang) {
       throw new Error("Missing template value: " + key);
     }
     return escape(plain[key]);
-  });
+  }).replace(/[ \t]+$/gm, "");
 }
 
 const home = base?.pathname || "/";
-const missing = `<!doctype html>
+const missing = `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>${escape(fr.notFound)}</title>
 <link rel="stylesheet" href="${escape(home)}css/style.css"></head>
@@ -155,16 +155,17 @@ const missing = `<!doctype html>
 <div class="actions">${link(home, "Accueil")}${link(home + "en/", "Home (English)")}</div></main></body></html>
 `;
 
-const staging = join(root, "dist-staging");
+const staging = join(root, "dist");
 await rm(staging, { recursive: true, force: true });
-await mkdir(join(staging, "en"), { recursive: true });
+await Promise.all(["en", "css"].map((directory) => mkdir(join(staging, directory), { recursive: true })));
 const files = {
   "index.html": page("fr"), "en/index.html": page("en"), "404.html": missing,
+  "css/style.css": (await read("css/color-themes.css")) + "\n" + (await read("css/style.css")),
   "robots.txt": "User-agent: *\nAllow: /\n" + (base ? "Sitemap: " + new URL("sitemap.xml", base).href + "\n" : ""),
   "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     Object.values(urls ?? {}).map((url) => "<url><loc>" + escape(url) + "</loc></url>").join("") + "</urlset>\n"
 };
-const assets = ["css", "js", "favicon.svg", "social-cover.png"];
+const assets = ["js", "favicon.svg", "social-cover.png"];
 if (profile.cv) {
   if (!/^documents\/[\w.-]+\.pdf$/i.test(profile.cv)) throw new Error("CV must be a PDF under documents/.");
   await mkdir(join(staging, "documents"), { recursive: true });
@@ -174,6 +175,4 @@ await Promise.all([
   ...Object.entries(files).map(([path, content]) => writeFile(join(staging, path), content)),
   ...assets.map((path) => cp(join(root, path), join(staging, path), { recursive: true }))
 ]);
-await rm(join(root, "dist"), { recursive: true, force: true });
-await rename(staging, join(root, "dist"));
 console.log("Static portfolio generated in dist/");

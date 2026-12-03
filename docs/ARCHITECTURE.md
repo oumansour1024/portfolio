@@ -1,0 +1,18 @@
+# Architecture
+
+Le site est généré par `scripts/build.mjs` à partir de `templates/index.html`, des fichiers sous `data/` et des dictionnaires `locales/fr.json` et `locales/en.json`. Le générateur échappe les textes, alimente le gabarit et produit deux pages indexables. Une clé absente en anglais utilise la version française. Les changements de langue chargent la route correspondante et conservent l’ancre de la section. Les préférences de langue et de thème sont stockées localement dans le navigateur.
+
+| Emplacement | Contenu |
+| --- | --- |
+| `data/profile.json` | Identité, liens professionnels, adresse de contact et chemin optionnel du CV. |
+| `data/projects.json` | Identifiants, catégories, technologies et URL vérifiées des projets. |
+| `data/skills.json` et `data/education.json` | Technologies attestées par les sources du portfolio et ordre de la formation. |
+| `locales/` | Textes, fiches projet, entrées de formation, métadonnées et libellés d’accessibilité. |
+| `css/` | Jetons de couleur et de thème, styles et mises en page responsive. |
+| `js/` | Préférences, navigation, filtres et copie de l’adresse. |
+| `dist/` | Pages, fichiers SEO et ressources publiques générés. |
+| `tests/` | Scénarios Chromium et vérification des chemins internes. |
+
+Pour ajouter un projet, renseigner l’identifiant, les catégories et les technologies dans `data/projects.json`, puis compléter le même identifiant dans les deux dictionnaires. Les liens `repository` et `demo` sont facultatifs. Renseigner `status` et `contribution` pour chaque langue lorsque ces informations sont confirmées. Les visuels actuels sont des illustrations CSS.
+
+Pour ajouter un CV, placer un PDF destiné à la publication dans `documents/` et définir `cv` dans `data/profile.json` avec son chemin, par exemple `documents/cv-abdellatif-oumansour.pdf`. Le générateur ne publie que ce document. Vérifier son contenu et ses métadonnées avant de le référencer. Les expériences et certifications pourront être ajoutées dès que leurs intitulés, périodes et justificatifs sont disponibles.

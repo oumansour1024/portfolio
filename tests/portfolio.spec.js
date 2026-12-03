@@ -1,0 +1,149 @@
+import { expect, test } from "@playwright/test";
+
+test("navigates to sections and marks the active link", async ({ page }) => {
+  await page.goto("./");
+  const navigation = page.getByRole("navigation", { name: "Navigation principale" });
+  await navigation.getByRole("link", { name: "Projets" }).click();
+  await expect(page).toHaveURL(/#projects$/);
+  await expect(navigation.getByRole("link", { name: "Projets" })).toHaveAttribute("aria-current", "location");
+});
+
+test("opens and closes the mobile menu with keyboard and navigates", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("./");
+  const menu = page.locator(".mobile-menu");
+  const summary = menu.getByText("Menu", { exact: true });
+  const navigation = page.getByRole("navigation", { name: "Navigation principale" });
+  const projects = navigation.getByRole("link", { name: "Projets" });
+  await expect(projects).toBeHidden();
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  await expect(menu).toHaveJSProperty("open", true);
+  await page.keyboard.press("Tab");
+  await expect(projects).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(summary).toBeFocused();
+  await expect(menu).toHaveJSProperty("open", false);
+  await summary.click();
+  await projects.click();
+  await expect(page).toHaveURL(/#projects$/);
+  await expect(page.locator("#projects")).toBeFocused();
+  await expect(menu).toHaveJSProperty("open", false);
+});
+
+test("switches languages, keeps the section and remembers the preference", async ({ page }) => {
+  await page.goto("./#projects");
+  await page.getByRole("link", { name: "English" }).click();
+  await expect(page).toHaveURL(/\/en\/#projects$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { name: "Selected projects" })).toBeVisible();
+  await page.goto("./");
+  await expect(page).toHaveURL(/\/en\/$/);
+  await page.getByRole("link", { name: "Français" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+});
+
+test("uses the light theme by default and persists the dark theme across locales", async ({ page }) => {
+  await page.goto("./");
+  const toggle = page.getByRole("button", { name: "Mode sombre" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("link", { name: "English" }).click();
+  const englishToggle = page.getByRole("button", { name: "Dark mode" });
+  await expect(englishToggle).toHaveAttribute("aria-pressed", "true");
+  await englishToggle.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("filters projects and expands technical details", async ({ page }) => {
+  await page.goto("./#projects");
+  const filters = page.getByRole("group", { name: "Filtrer les projets" });
+  const cards = page.locator(".project:visible");
+  await expect(cards).toHaveCount(3);
+  await filters.getByRole("button", { name: "IA", exact: true }).click();
+  await expect(cards).toHaveCount(2);
+  await expect(filters.getByRole("button", { name: "IA", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await filters.getByRole("button", { name: "Data Engineering" }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first().getByRole("heading", { name: "SD-KECH" })).toBeVisible();
+  await cards.first().getByText("Fiche technique").click();
+  await expect(cards.first().getByText("Architecture", { exact: true })).toBeVisible();
+  for (const category of ["Génie logiciel", "Full Stack", "Tous"]) {
+    await filters.getByRole("button", { name: category }).click();
+    await expect(cards).toHaveCount(3);
+  }
+});
+
+test("copies the professional email address", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("./#contact");
+  await page.getByRole("button", { name: "Copier l’adresse" }).click();
+  await expect(page.getByText("Adresse copiée.")).toBeVisible();
+  const address = await page.locator(".email").textContent();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("serves complete content and follows the language link", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("./");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Abdellatif Oumansour");
+    await expect(page.locator(".project")).toHaveCount(3);
+    await page.locator(".mobile-menu summary").click();
+    await expect(page.getByRole("navigation", { name: "Navigation principale" }).getByRole("link", { name: "Contact" })).toBeVisible();
+    await page.getByRole("link", { name: "English" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  });
+});
+
+for (const width of [320, 375, 768, 1024, 1440, 1920]) {
+  test("fits both languages at " + width + "px", async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["./", "./en/"]) {
+      await page.goto(path);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test("resolves internal links and assets, including the 404 recovery links", async ({ page, request, baseURL }) => {
+  const origin = new URL(baseURL).origin;
+  const seen = new Set();
+  for (const path of ["./", "./en/", "./missing/nested/"]) {
+    const failures = [];
+    const recordFailure = (response) => {
+      if (response.status() >= 400 && response.request().resourceType() !== "document") failures.push(response.url());
+    };
+    page.on("response", recordFailure);
+    const response = await page.goto(path);
+    expect(response.status()).toBe(path.includes("missing") ? 404 : 200);
+    await page.waitForLoadState("networkidle");
+    expect(failures).toEqual([]);
+    page.off("response", recordFailure);
+    const references = await page.locator("a[href], link[href], script[src], img[src]").evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        url: node.href || node.src,
+        localReference: !(node.getAttribute("href") || node.getAttribute("src")).startsWith("https:")
+      })));
+    for (const { url, localReference } of references) {
+      const target = new URL(url);
+      if (!localReference || target.origin !== origin || seen.has(url)) continue;
+      seen.add(url);
+      const check = await request.get(url.split("#")[0]);
+      expect(check.ok(), url).toBeTruthy();
+      if (target.hash) {
+        const targetPage = await page.context().newPage();
+        await targetPage.goto(url);
+        await expect(targetPage.locator("[id=" + JSON.stringify(decodeURIComponent(target.hash.slice(1))) + "]")).toHaveCount(1);
+        await targetPage.close();
+      }
+    }
+  }
+});

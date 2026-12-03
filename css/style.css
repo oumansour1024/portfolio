@@ -136,7 +136,7 @@ a {
   letter-spacing: -3.5px;
   margin: 7px 0 16px;
 }
-.hero h1 span {
+.hero h1 > span:last-of-type {
   color: var(--orange);
 }
 .hero h2 {

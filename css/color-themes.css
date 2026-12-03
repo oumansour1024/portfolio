@@ -1,0 +1,47 @@
+:root[data-theme="blue"] {
+  --ink: #1e293b;
+  --muted: #687386;
+  --orange: #3b6998;
+  --orange-dark: #1b365d;
+  --paper: #f8fafc;
+  --soft: #f5f7fb;
+  --line: #e7ebf1;
+  --navy: #1b365d;
+  --badge-background: #eff6ff;
+  --badge-text: #3b6998;
+  --badge-border: #dbeafe;
+  --orange-shadow: #3b699830;
+  --icon-background: #dbeafe;
+  --movie-card-1-start: #6d9fc9;
+  --movie-card-1-end: #3b5275;
+  --movie-card-2-start: #6e9eaa;
+  --movie-card-2-end: #343c64;
+  --movie-card-3-start: #8baecb;
+  --movie-card-3-end: #425d80;
+  --caption-color: #3b6998;
+  --cta-label: #a9c7e4;
+}
+
+:root[data-theme="orange"] {
+  --ink: #182235;
+  --muted: #687386;
+  --orange: #e8793e;
+  --orange-dark: #c95d27;
+  --paper: #fff;
+  --soft: #f5f7fb;
+  --line: #e7ebf1;
+  --navy: #1d2b45;
+  --badge-background: #fff7f2;
+  --badge-text: #a84c22;
+  --badge-border: #f8dfd0;
+  --orange-shadow: #e8793e30;
+  --icon-background: #fff2e9;
+  --movie-card-1-start: #e8a16d;
+  --movie-card-1-end: #6b486b;
+  --movie-card-2-start: #6e9eaa;
+  --movie-card-2-end: #343c64;
+  --movie-card-3-start: #d6b16b;
+  --movie-card-3-end: #874e5c;
+  --caption-color: #e8793e;
+  --cta-label: #ffab7e;
+}

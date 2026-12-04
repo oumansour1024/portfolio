@@ -70,10 +70,10 @@
       </div>
     </section>
     <section class="section shell" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
+      <header class="section-heading">
         <h2 id="projects-title">{{projectsTitle}}</h2>
         <p>{{projectsIntro}}</p>
-      </div>
+      </header>
       <div class="filters" role="group" aria-label="{{filters}}" hidden>{{filterButtons}}</div>
       <p class="visually-hidden" id="project-count" role="status" data-prefix="{{shown}}"></p>
       <div class="projects">{{projects}}</div>
@@ -81,17 +81,25 @@
     </section>
     <section class="section band" id="skills" aria-labelledby="skills-title">
       <div class="shell">
-        <div class="section-heading"><h2 id="skills-title">{{skillsTitle}}</h2><p>{{skillsIntro}}</p></div>
+        <header class="section-heading">
+          <h2 id="skills-title">{{skillsTitle}}</h2>
+          <p>{{skillsIntro}}</p>
+        </header>
         <div class="skills">{{skills}}</div>
       </div>
     </section>
-    <div class="section shell background">
+    <div class="section shell profile-layout">
       <section class="about" id="about" aria-labelledby="about-title">
-        <h2 id="about-title">{{aboutTitle}}</h2>
-        <p>{{aboutText}}</p><p>{{aboutGoal}}</p>
+        <header class="section-heading">
+          <h2 id="about-title">{{aboutTitle}}</h2>
+        </header>
+        <p class="about-lede">{{aboutText}}</p>
+        <p class="about-goal">{{aboutGoal}}</p>
       </section>
-      <section id="education" aria-labelledby="education-title">
-        <h2 id="education-title">{{educationTitle}}</h2>
+      <section class="education" id="education" aria-labelledby="education-title">
+        <header class="section-heading">
+          <h2 id="education-title">{{educationTitle}}</h2>
+        </header>
         <ol class="timeline">{{education}}</ol>
       </section>
     </div>

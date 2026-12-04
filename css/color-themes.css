@@ -18,7 +18,8 @@
   --status: #26865d;
   --radius: 0.85rem;
   --shadow: 0 14px 35px rgb(20 45 93 / 8%);
-  --space: clamp(3rem, 7vw, 6rem);
+  --space: clamp(2.75rem, 6vw, 5.25rem);
+  --card-padding: clamp(1rem, 2.5vw, 1.65rem);
   --gap: clamp(1rem, 3vw, 2rem);
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", monospace;

@@ -44,10 +44,27 @@ const symbols = new Map([
   ["Data Storytelling", "presentation"]
 ]);
 
-export function toolIcon(tool, assetBase) {
-  const logo = logos.get(tool);
-  const icon = logo ?? symbols.get(tool) ?? "technology";
-  const className = logo ? "tag-icon tag-logo" : "tag-icon";
+const disciplines = {
+  languages: "technology",
+  data: "pipeline",
+  databases: "database",
+  ai: "brain",
+  software: "warehouse",
+  devops: "vector",
+  analytics: "chart"
+};
+
+function spriteIcon(icon, assetBase, className) {
   return '<svg class="' + className + '" width="16" height="16" aria-hidden="true" focusable="false">' +
     '<use href="' + assetBase + 'icons/tools.svg#' + icon + '"></use></svg>';
+}
+
+export function toolIcon(tool, assetBase) {
+  const logo = logos.get(tool);
+  return spriteIcon(logo ?? symbols.get(tool) ?? "technology", assetBase, logo ? "tag-icon tag-logo" : "tag-icon");
+}
+
+export function disciplineIcon(id, assetBase) {
+  const symbol = Object.hasOwn(disciplines, id) ? disciplines[id] : "technology";
+  return spriteIcon(symbol, assetBase, "discipline-icon");
 }

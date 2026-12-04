@@ -1,7 +1,7 @@
 import { cp, lstat, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { toolIcon } from "./tool-icons.mjs";
+import { disciplineIcon, toolIcon } from "./tool-icons.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (path) => readFile(join(root, path), "utf8");
@@ -163,13 +163,14 @@ function page(lang) {
       (id === "all") + '">' + escape(label) + '</button>').join(""),
     projects: projects.map((project) => card(project, copy, assetBase)).join(""),
     skills: Object.entries(skills).map(([id, tools]) =>
-      '<article class="skill"><h3>' + escape(copy.skills[id]) + '</h3><ul class="tags">' +
+      '<article class="skill"><h3 class="skill-heading">' + disciplineIcon(id, assetBase) +
+      escape(copy.skills[id]) + '</h3><ul class="tags">' +
       tags(tools, assetBase) + '</ul></article>').join(""),
     education: education.map((id) => {
       const item = copy.education[id];
-      return '<li><h3>' + escape(item.name) + '</h3>' +
-        (item.period ? '<p class="period">' + escape(item.period) + '</p>' : "") +
-        (item.school ? '<p>' + escape(item.school) + '</p>' : "") +
+      return '<li><div class="timeline-heading"><h3>' + escape(item.name) + '</h3>' +
+        (item.period ? '<p class="period">' + escape(item.period) + '</p>' : "") + '</div>' +
+        (item.school ? '<p class="timeline-school">' + escape(item.school) + '</p>' : "") +
         '<p>' + escape(item.description) + '</p></li>';
     }).join("")
   };

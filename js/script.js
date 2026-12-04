@@ -52,7 +52,7 @@ function initTheme() {
   const apply = (dark) => {
     root.dataset.theme = dark ? "dark" : "light";
     theme.setAttribute("aria-pressed", String(dark));
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#0f1b30" : "#f5f8fd";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#0f172a" : "#f5f8fd";
   };
   apply(root.dataset.theme === "dark");
   theme.hidden = false;

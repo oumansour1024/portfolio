@@ -41,7 +41,7 @@
           <p class="role">{{role}}</p>
           <p class="intro">{{intro}}</p>
           <div class="actions hero-actions">
-            <a class="button primary" href="#projects">{{viewProjects}} <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="#projects">{{viewProjects}}{{iconDown}}</a>
             <a class="button" href="#contact">{{contactMe}}</a>
             {{cv}}
           </div>
@@ -64,7 +64,7 @@
             </ol>
             <div class="editor-footer">{{editorCaption}}</div>
           </div>
-          <span class="editor-chip editor-chip-data">{{editorData}} <b>↗</b></span>
+          <span class="editor-chip editor-chip-data">{{editorData}}{{iconExternal}}</span>
           <span class="editor-chip editor-chip-ai">{{editorAi}} <b>✳</b></span>
         </div>
       </div>
@@ -85,29 +85,28 @@
         <div class="skills">{{skills}}</div>
       </div>
     </section>
-    <section class="section shell background" id="about" aria-labelledby="about-title">
-      <div class="about">
+    <div class="section shell background">
+      <section class="about" id="about" aria-labelledby="about-title">
         <h2 id="about-title">{{aboutTitle}}</h2>
         <p>{{aboutText}}</p><p>{{aboutGoal}}</p>
-      </div>
-      <div id="education" class="education">
-        <h2>{{educationTitle}}</h2>
+      </section>
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">{{educationTitle}}</h2>
         <ol class="timeline">{{education}}</ol>
-      </div>
-    </section>
+      </section>
+    </div>
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="shell contact-grid">
-        <div>
+      <div class="shell">
+        <div class="contact-panel">
           <h2 id="contact-title">{{contactTitle}}</h2>
           <p>{{contactIntro}}</p>
-        </div>
-        <div class="contact-actions">
-          <a class="email" href="mailto:{{address}}">{{address}}</a>
           <div class="actions">
-            <button type="button" class="button copy" data-success="{{copied}}" data-error="{{copyFailed}}" hidden>{{copy}}</button>{{cv}}
+            <a class="button primary email" href="mailto:{{address}}">{{address}}</a>
+            <button type="button" class="button copy" data-success="{{copied}}" data-error="{{copyFailed}}" hidden>{{copy}}</button>
+            {{cv}}
           </div>
           <p class="feedback" role="status"></p>
-          <div class="social">{{social}}</div>
+          <div class="social">{{socialProfiles}}</div>
         </div>
       </div>
     </section>
@@ -115,7 +114,7 @@
   <footer class="shell footer">
     <span>© <span id="year">{{year}}</span> {{name}}</span>
     <nav aria-label="{{secondary}}"><ul>{{footerLinks}}</ul></nav>
-    <a href="#home">{{top}}</a>
+    <a class="back-to-top" href="#home">{{top}}{{iconUp}}</a>
   </footer>
 </body>
 </html>

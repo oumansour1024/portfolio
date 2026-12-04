@@ -71,8 +71,12 @@ test("filters projects and expands technical details", async ({ page }) => {
   await filters.getByRole("button", { name: "Data Engineering" }).click();
   await expect(cards).toHaveCount(1);
   await expect(cards.first().getByRole("heading", { name: "SD-KECH" })).toBeVisible();
-  await cards.first().getByText("Fiche technique").click();
+  const summary = cards.first().locator("summary");
+  await summary.focus();
+  await page.keyboard.press("Enter");
   await expect(cards.first().getByText("Architecture", { exact: true })).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(cards.first().getByText("Architecture", { exact: true })).toBeHidden();
   for (const category of ["Génie logiciel", "Full Stack", "Tous"]) {
     await filters.getByRole("button", { name: category }).click();
     await expect(cards).toHaveCount(3);
@@ -102,7 +106,7 @@ test.describe("without JavaScript", () => {
   });
 });
 
-for (const width of [320, 375, 768, 1024, 1440, 1920]) {
+for (const width of [320, 375, 640, 768, 1024, 1440, 1920]) {
   test("fits both languages at " + width + "px", async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const path of ["./", "./en/"]) {
@@ -110,6 +114,12 @@ for (const width of [320, 375, 768, 1024, 1440, 1920]) {
       await expect(page.locator(".theme")).toBeVisible();
       const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       await expect.poll(overflow, path).toBeLessThanOrEqual(0);
+      if (width === 320 || width === 640) {
+        await page.locator(".project-details").evaluateAll((panels) => {
+          panels.forEach((panel) => { panel.open = true; });
+        });
+        await expect.poll(overflow, path + " with project details expanded").toBeLessThanOrEqual(0);
+      }
       if (width === 320) {
         // System fonts have different metrics on Windows and Linux.
         await page.addStyleTag({ content: ".nav .brand { font-size: 1.125rem; letter-spacing: normal; }" });

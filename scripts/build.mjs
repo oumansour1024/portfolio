@@ -16,7 +16,16 @@ const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
 })[char]);
 const tags = (items, assetBase) => items.map((item) =>
   '<li>' + toolIcon(item, assetBase) + '<span>' + escape(item) + '</span></li>').join("");
-const link = (href, text) => '<a href="' + escape(href) + '">' + escape(text) + '</a>';
+const svg = (path) => '<svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" ' +
+  'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+  '<path d="' + path + '"></path></svg>';
+const icons = {
+  external: svg("M7 17 17 7M8 7h9v9"),
+  down: svg("M12 5v14m-6-6 6 6 6-6"),
+  up: svg("M12 19V5m-6 6 6-6 6 6"),
+  chevron: svg("m6 9 6 6 6-6")
+};
+const link = (href, text, icon = "") => '<a href="' + escape(href) + '">' + escape(text) + icon + '</a>';
 const cv = profile.cv;
 const cvFile = typeof cv === "string" && /^documents\/([^/\\<>:"|?*\r\n]+\.pdf)$/i.exec(cv)?.[1];
 const cvUrl = typeof cv === "string" && !cvFile ? URL.parse(cv) : null;
@@ -87,21 +96,26 @@ function card(project, copy, assetBase) {
     problem: info.problem, solution: info.solution, architecture: info.architecture,
     features: info.features, contribution: info.contribution, status: info.status || copy.unknownStatus
   };
+  const references = [
+    project.repository && link(project.repository, copy.repository, icons.external),
+    project.demo && link(project.demo, copy.demo, icons.external)
+  ].filter(Boolean);
   return `
     <article class="project" data-categories="${escape(project.categories.join(" "))}">
       <div class="project-art ${escape(project.visual)}" aria-hidden="true">${visuals[project.visual]}</div>
       <div class="project-content">
-        <p class="project-label">${escape(info.label)}</p>
-        <h3>${escape(info.name)}</h3>
-        <p>${escape(info.description)}</p>
+        <header class="project-header">
+          <p class="project-label">${escape(info.label)}</p>
+          <h3>${escape(info.name)}</h3>
+          <p class="project-description">${escape(info.description)}</p>
+        </header>
         <ul class="tags">${tags(project.stack, assetBase)}</ul>
-        <details>
-          <summary>${escape(copy.details)}</summary>
+        <details class="project-details">
+          <summary>${escape(copy.details)}${icons.chevron}</summary>
           <dl>${Object.entries(fields).filter(([, value]) => value).map(([key, value]) =>
-            "<dt>" + escape(copy[key]) + "</dt><dd>" + escape(value) + "</dd>").join("")}</dl>
+            "<div><dt>" + escape(copy[key]) + "</dt><dd>" + escape(value) + "</dd></div>").join("")}</dl>
         </details>
-        ${project.repository ? link(project.repository, copy.repository + " ↗") : ""}
-        ${project.demo ? link(project.demo, copy.demo + " ↗") : ""}
+        ${references.length ? '<div class="project-links">' + references.join("") + "</div>" : ""}
       </div>
     </article>`;
 }
@@ -123,6 +137,8 @@ function page(lang) {
   const nameParts = profile.name.trim().split(/\s+/);
   const surname = nameParts.pop();
   const navigation = (ids) => ids.map((id) => "<li>" + link("#" + id, copy.nav[id]) + "</li>").join("");
+  const socialProfiles = link(profile.github, "GitHub", icons.external) +
+    link(profile.linkedin, "LinkedIn", icons.external);
   const plain = {
     ...copy, lang, palette, assetBase, other, otherUpper: other.toUpperCase(),
     alternate: other === "fr" ? "../" : "./en/",
@@ -130,11 +146,14 @@ function page(lang) {
     initials: profile.initials, address: profile.email, year
   };
   const html = {
+    iconExternal: icons.external,
+    iconDown: icons.down,
+    iconUp: icons.up,
     seo: metadata(copy, lang),
     links: navigation(sectionIds),
     footerLinks: navigation(["projects", "about", "contact"]),
-    social: [link(profile.github, "GitHub ↗"), link(profile.linkedin, "LinkedIn ↗"),
-      link("mailto:" + profile.email, copy.email)].join(""),
+    social: socialProfiles + link("mailto:" + profile.email, copy.email),
+    socialProfiles,
     cv: cvFile
       ? '<a class="button" download href="' + escape(assetBase + "documents/" + encodeURIComponent(cvFile)) + '">' +
         escape(copy.download) + '</a>'
@@ -148,8 +167,9 @@ function page(lang) {
       tags(tools, assetBase) + '</ul></article>').join(""),
     education: education.map((id) => {
       const item = copy.education[id];
-      return '<li>' + (item.period ? '<p class="period">' + escape(item.period) + '</p>' : "") +
-        '<h3>' + escape(item.name) + '</h3>' + (item.school ? '<p>' + escape(item.school) + '</p>' : "") +
+      return '<li><h3>' + escape(item.name) + '</h3>' +
+        (item.period ? '<p class="period">' + escape(item.period) + '</p>' : "") +
+        (item.school ? '<p>' + escape(item.school) + '</p>' : "") +
         '<p>' + escape(item.description) + '</p></li>';
     }).join("")
   };

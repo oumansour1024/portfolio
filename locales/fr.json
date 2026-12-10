@@ -53,11 +53,22 @@
   "unknownStatus": "Statut de livraison non confirmé",
   "repository": "Code source",
   "demo": "Voir la démo",
+  "galleryClose": "Fermer la galerie",
+  "galleryPrevious": "Capture précédente",
+  "galleryNext": "Capture suivante",
+  "galleryNavigation": "Sélectionner une capture",
+  "galleryImage": "Capture",
   "projects": {
     "sd": {
       "label": "Plateforme de données · SIG",
       "name": "SD-KECH",
       "summary": "Cartes et tableaux de bord des données socio-démographiques de Marrakech.",
+      "galleryCaptions": [
+        "Page d’accueil de SD-KECH", "Fonctionnalités de la plateforme", "Présentation de l’application",
+        "Invitation à explorer les données", "Carte interactive des quartiers", "Carte et légende des indicateurs",
+        "Sélection d’un indicateur", "Fiche d’un quartier sur la carte", "Indicateurs clés d’un quartier",
+        "Tableau des indicateurs", "Graphiques démographiques", "Ratios démographiques"
+      ],
       "description": "Plateforme d’analyse et de visualisation des données socio-démographiques des quartiers de Marrakech combinant cartes interactives et tableaux de bord.",
       "problem": "Explorer et comparer des indicateurs locaux dispersés entre différentes sources.",
       "solution": "Réunir les données publiques dans une plateforme d’analyse géographique interactive.",

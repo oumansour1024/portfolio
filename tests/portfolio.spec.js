@@ -104,6 +104,32 @@ test("keeps project cards and banners equal with one, two, or three columns", as
   }
 });
 
+test("opens the SD-KECH gallery and navigates with buttons and keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("./#projects");
+  const trigger = page.getByRole("link", { name: "Voir la démo" });
+  await trigger.click();
+
+  const gallery = page.getByRole("dialog", { name: "SD-KECH" });
+  await expect(gallery).toBeVisible();
+  await expect(gallery.getByRole("button", { name: "Fermer la galerie" })).toBeFocused();
+  await expect(gallery.getByRole("img")).toHaveAttribute("src", /\/1\.png$/);
+  await expect.poll(() => gallery.getByRole("img").evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+
+  await gallery.getByRole("button", { name: "Capture suivante" }).click();
+  await expect(gallery.getByRole("img")).toHaveAttribute("src", /\/2\.png$/);
+  await page.keyboard.press("ArrowLeft");
+  await expect(gallery.getByRole("button", { name: "Capture 1", exact: true })).toHaveAttribute("aria-current", "true");
+  await gallery.getByRole("button", { name: "Capture 12", exact: true }).click();
+  await expect(gallery.getByRole("img")).toHaveAttribute("src", /\/16\.png$/);
+  await page.keyboard.press("ArrowRight");
+  await expect(gallery.getByRole("img")).toHaveAttribute("src", /\/1\.png$/);
+
+  await page.keyboard.press("Escape");
+  await expect(gallery).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("copies the professional email address", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("./#contact");

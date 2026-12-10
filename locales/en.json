@@ -53,11 +53,22 @@
   "unknownStatus": "Delivery status unconfirmed",
   "repository": "Source code",
   "demo": "View demo",
+  "galleryClose": "Close gallery",
+  "galleryPrevious": "Previous screenshot",
+  "galleryNext": "Next screenshot",
+  "galleryNavigation": "Select a screenshot",
+  "galleryImage": "Screenshot",
   "projects": {
     "sd": {
       "label": "Data platform · GIS",
       "name": "SD-KECH",
       "summary": "Interactive maps and dashboards for Marrakech’s socio-demographic data.",
+      "galleryCaptions": [
+        "SD-KECH home page", "Platform features", "Application overview",
+        "Invitation to explore the data", "Interactive neighbourhood map", "Map with an indicator legend",
+        "Selecting an indicator", "Neighbourhood details on the map", "Key neighbourhood indicators",
+        "Indicator table", "Demographic charts", "Demographic ratios"
+      ],
       "description": "A platform for analysing and visualising socio-demographic data across Marrakech neighbourhoods with interactive maps and dashboards.",
       "problem": "Explore and compare local indicators scattered across different sources.",
       "solution": "Bring public data into one platform for interactive geographic analysis.",

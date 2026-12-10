@@ -1,5 +1,5 @@
 import { cp, lstat, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { disciplineIcon, toolIcon } from "./tool-icons.mjs";
 
@@ -10,6 +10,17 @@ const [template, fr, en, profile, projects, skills, education] = await Promise.a
   read("templates/index.html"), json("locales/fr.json"), json("locales/en.json"),
   json("data/profile.json"), json("data/projects.json"), json("data/skills.json"), json("data/education.json")
 ]);
+
+const projectImages = [...new Set(projects.flatMap((project) =>
+  [project.image, ...(project.gallery ?? [])]).filter(Boolean))];
+const projectImagePath = /^(?:images\/projects|data\/images)(?:\/[\p{L}\p{N}_-]+)*\/[\p{L}\p{N}_. -]+\.(?:avif|jpe?g|png|svg|webp)$/iu;
+await Promise.all(projectImages.map(async (path) => {
+  if (typeof path !== "string" || !projectImagePath.test(path)) {
+    throw new Error("Project images must be local files under images/projects/ or data/images/.");
+  }
+  const file = await lstat(join(root, path));
+  if (!file.isFile()) throw new Error("Project image must be a regular file: " + path);
+}));
 
 const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -23,9 +34,14 @@ const icons = {
   external: svg("M7 17 17 7M8 7h9v9"),
   down: svg("M12 5v14m-6-6 6 6 6-6"),
   up: svg("M12 19V5m-6 6 6-6 6 6"),
-  chevron: svg("m6 9 6 6 6-6")
+  chevron: svg("m6 9 6 6 6-6"),
+  play: svg("M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM10 8l6 4-6 4V8Z"),
+  previous: svg("m15 18-6-6 6-6"),
+  next: svg("m9 18 6-6-6-6"),
+  close: svg("m6 6 12 12M18 6 6 18")
 };
 const link = (href, text, icon = "") => '<a href="' + escape(href) + '">' + escape(text) + icon + '</a>';
+const assetUrl = (assetBase, path) => assetBase + path.split("/").map(encodeURIComponent).join("/");
 const cv = profile.cv;
 const cvFile = typeof cv === "string" && /^documents\/([^/\\<>:"|?*\r\n]+\.pdf)$/i.exec(cv)?.[1];
 const cvUrl = typeof cv === "string" && !cvFile ? URL.parse(cv) : null;
@@ -90,8 +106,46 @@ function metadata(copy, lang) {
   return [...(alternatives || []), ...og, ...twitter, structured].join("\n  ");
 }
 
+function galleryBanner(banner, project, info, copy, assetBase) {
+  if (!project.gallery?.length) return banner;
+  const id = "gallery-" + escape(project.id);
+  const dots = project.gallery.map((path, index) => {
+    const label = copy.galleryImage + " " + (index + 1);
+    const caption = info.galleryCaptions?.[index] ?? label;
+    return '<button type="button" class="gallery-dot" data-src="' + escape(assetUrl(assetBase, path)) +
+      '" data-caption="' + escape(caption) + '" aria-label="' + escape(label) + '"></button>';
+  }).join("");
+  return `
+    <div class="project-media">
+      ${banner}
+      <a class="project-gallery-trigger" data-gallery="${id}" href="${escape(assetUrl(assetBase, project.gallery[0]))}">
+        <span>${icons.play}${escape(copy.demo)}</span>
+      </a>
+      <dialog class="project-gallery" id="${id}" aria-labelledby="${id}-title">
+        <header class="gallery-header">
+          <h3 id="${id}-title">${escape(info.name)}</h3>
+          <button type="button" class="gallery-close" aria-label="${escape(copy.galleryClose)}" autofocus>${icons.close}</button>
+        </header>
+        <div class="gallery-stage">
+          <div class="gallery-frame"></div>
+          <button type="button" class="gallery-previous" aria-label="${escape(copy.galleryPrevious)}">${icons.previous}</button>
+          <button type="button" class="gallery-next" aria-label="${escape(copy.galleryNext)}">${icons.next}</button>
+        </div>
+        <div class="gallery-pagination" role="group" aria-label="${escape(copy.galleryNavigation)}">${dots}</div>
+        <p class="gallery-caption" role="status"></p>
+      </dialog>
+    </div>`;
+}
+
 function card(project, copy, assetBase) {
   const info = copy.projects[project.id];
+  const artClass = "project-art project-art--" + escape(project.visual);
+  const banner = project.image
+    ? '<div class="' + artClass + ' project-art--image"><img src="' +
+      escape(assetUrl(assetBase, project.image)) +
+      '" alt="' + escape(info.imageAlt ?? "") + '" loading="lazy" decoding="async"></div>'
+    : '<div class="' + artClass + '" aria-hidden="true">' +
+      visuals[project.visual] + '<span>' + escape(info.name) + '</span></div>';
   const fields = {
     problem: info.problem, solution: info.solution, architecture: info.architecture,
     features: info.features, contribution: info.contribution, status: info.status || copy.unknownStatus
@@ -102,9 +156,7 @@ function card(project, copy, assetBase) {
   ].filter(Boolean);
   return `
     <article class="project" data-categories="${escape(project.categories.join(" "))}">
-      <div class="project-art project-art--${escape(project.visual)}" aria-hidden="true">
-        ${visuals[project.visual]}<span>${escape(info.name)}</span>
-      </div>
+      ${galleryBanner(banner, project, info, copy, assetBase)}
       <div class="project-content">
         <header class="project-header">
           <h3>${escape(info.name)}</h3>
@@ -199,7 +251,9 @@ const missing = `<!DOCTYPE html>
 
 const staging = join(root, "dist");
 await rm(staging, { recursive: true, force: true });
-await Promise.all(["en", "css"].map((directory) => mkdir(join(staging, directory), { recursive: true })));
+const directories = ["en", "css", ...new Set(projectImages.map((image) => dirname(image)))];
+if (cvFile) directories.push("documents");
+await Promise.all(directories.map((directory) => mkdir(join(staging, directory), { recursive: true })));
 const files = {
   "index.html": page("fr"), "en/index.html": page("en"), "404.html": missing,
   "css/style.css": (await Promise.all(["color-themes.css", "style.css", "projects.css"].map((file) =>
@@ -208,11 +262,8 @@ const files = {
   "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     Object.values(urls ?? {}).map((url) => "<url><loc>" + escape(url) + "</loc></url>").join("") + "</urlset>\n"
 };
-const assets = ["js", "icons", "favicon.svg", "social-cover.png"];
-if (cvFile) {
-  await mkdir(join(staging, "documents"), { recursive: true });
-  assets.push("documents/" + cvFile);
-}
+const assets = ["js", "icons", "favicon.svg", "social-cover.png", ...projectImages];
+if (cvFile) assets.push("documents/" + cvFile);
 await Promise.all([
   ...Object.entries(files).map(([path, content]) => writeFile(join(staging, path), content)),
   ...assets.map((path) => cp(join(root, path), join(staging, path), { recursive: true }))

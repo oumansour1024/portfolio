@@ -13,6 +13,10 @@ Le site est généré par `scripts/build.mjs` à partir de `templates/index.html
 | `dist/` | Pages, fichiers SEO et ressources publiques générés. |
 | `tests/` | Scénarios Chromium et vérification des chemins internes. |
 
-Pour ajouter un projet, renseigner l’identifiant, les catégories et les technologies dans `data/projects.json`, puis compléter le même identifiant dans les deux dictionnaires. Les liens `repository` et `demo` sont facultatifs. Renseigner `status` et `contribution` pour chaque langue lorsque ces informations sont confirmées. Les visuels actuels sont des illustrations CSS.
+Pour ajouter un projet, renseigner l’identifiant, les catégories et les technologies dans `data/projects.json`, puis compléter le même identifiant dans les deux dictionnaires. Les liens `repository` et `demo` sont facultatifs. Renseigner `status` et `contribution` pour chaque langue lorsque ces informations sont confirmées.
+
+Pour remplacer la bannière d’un projet par une image, placer le fichier sous `data/images/` ou `images/projects/` et ajouter son chemin dans le champ `image` de `data/projects.json`. Seules les images référencées sont copiées dans le site. Relancer `npm run build`. L’image remplit la bannière de 190 px. Si elle apporte une information, renseigner `imageAlt` pour ce projet dans `locales/fr.json` et `locales/en.json`. Sans champ `image`, la carte affiche son visuel d’origine.
+
+Pour activer « Voir la démo » sur une carte, renseigner `gallery` avec les chemins des captures dans leur ordre de lecture. Les légendes `galleryCaptions` suivent le même ordre dans les deux fichiers de traduction. Le lien ouvre la première capture lorsque JavaScript est désactivé.
 
 Définir `cv` dans `data/profile.json` avec une URL HTTPS de consultation ou le chemin d’un PDF sous `documents/`. Une URL produit un lien « Consulter le CV ». Un chemin local produit un bouton de téléchargement et inclut le PDF sélectionné dans le site. Utiliser `null` pour masquer le bouton. Les expériences et certifications pourront être ajoutées dès que leurs intitulés, périodes et justificatifs sont disponibles.

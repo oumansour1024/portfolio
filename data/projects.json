@@ -2,6 +2,21 @@
   {
     "id": "sd",
     "visual": "map",
+    "image": "data/images/sdkech/sdkech.png",
+    "gallery": [
+      "data/images/sdkech/1.png",
+      "data/images/sdkech/2.png",
+      "data/images/sdkech/3.png",
+      "data/images/sdkech/4.png",
+      "data/images/sdkech/5.png",
+      "data/images/sdkech/6.png",
+      "data/images/sdkech/7.png",
+      "data/images/sdkech/8.png",
+      "data/images/sdkech/13.png",
+      "data/images/sdkech/14.png",
+      "data/images/sdkech/15.png",
+      "data/images/sdkech/16.png"
+    ],
     "categories": [
       "data",
       "software",
@@ -17,7 +32,23 @@
   },
   {
     "id": "cine",
-    "visual": "cinema",
+    "visual": "map",
+    "image": "data/images/CineMatch/cinematch.png",
+    "gallery": [
+      "data/images/CineMatch/cinematch.png",
+      "data/images/CineMatch/interface_01.png",
+      "data/images/CineMatch/interface_02.png",
+      "data/images/CineMatch/interface_03.png",
+      "data/images/CineMatch/interface_04.png",
+      "data/images/CineMatch/interface_05.png",
+      "data/images/CineMatch/interface_06.png",
+      "data/images/CineMatch/interface_07.png",
+      "data/images/CineMatch/interface_08.png",
+      "data/images/CineMatch/interface_09.png",
+      "data/images/CineMatch/interface_10.png",
+      "data/images/CineMatch/interface_11.png",
+      "data/images/CineMatch/interface_12.png"
+    ],
     "categories": [
       "ai",
       "software",
@@ -33,7 +64,16 @@
   },
   {
     "id": "doc",
-    "visual": "document",
+    "visual": "map",
+    "image": "data/images/IntelliDocAI/home.png",
+    "gallery": [
+      "data/images/IntelliDocAI/home.png",
+      "data/images/IntelliDocAI/singup.png",
+      "data/images/IntelliDocAI/login.png",
+      "data/images/IntelliDocAI/selectModel.png",
+      "data/images/IntelliDocAI/docoments.png",
+      "data/images/IntelliDocAI/chat.png"
+    ],
     "categories": [
       "ai",
       "software",

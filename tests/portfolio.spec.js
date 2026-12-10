@@ -107,7 +107,8 @@ test("keeps project cards and banners equal with one, two, or three columns", as
 test("opens the SD-KECH gallery and navigates with buttons and keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto("./#projects");
-  const trigger = page.getByRole("link", { name: "Voir la démo" });
+  const project = page.locator(".project").filter({ has: page.getByRole("heading", { name: "SD-KECH" }) });
+  const trigger = project.getByRole("link", { name: "Voir la démo" });
   await trigger.click();
 
   const gallery = page.getByRole("dialog", { name: "SD-KECH" });

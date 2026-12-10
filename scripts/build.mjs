@@ -51,9 +51,9 @@ const year = new Date().getFullYear();
 const sectionIds = ["projects", "skills", "about", "education", "contact"];
 
 const visuals = {
-  map: '<div class="map-grid"></div><i></i><i></i><i></i>',
-  cinema: '<div class="film"><span></span><span>▶</span><span></span></div>',
-  document: '<div class="paper"><span>PDF</span><i></i><i></i><i></i></div><div class="search-mark"></div>'
+  map: svg("m12 2 10 6-10 6L2 8l10-6ZM2 12l10 6 10-6M2 16l10 6 10-6"),
+  cinema: svg("M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm5 4 6 4-6 4V8Z"),
+  document: svg("M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M13 3v6h5M8 13h4M8 17h6m6-13 1 2.5L23 7l-2 .5L20 10l-1-2.5-2-.5 2-.5L20 4Z")
 };
 
 function metadata(copy, lang) {
@@ -102,20 +102,24 @@ function card(project, copy, assetBase) {
   ].filter(Boolean);
   return `
     <article class="project" data-categories="${escape(project.categories.join(" "))}">
-      <div class="project-art ${escape(project.visual)}" aria-hidden="true">${visuals[project.visual]}</div>
+      <div class="project-art project-art--${escape(project.visual)}" aria-hidden="true">
+        ${visuals[project.visual]}<span>${escape(info.name)}</span>
+      </div>
       <div class="project-content">
         <header class="project-header">
-          <p class="project-label">${escape(info.label)}</p>
           <h3>${escape(info.name)}</h3>
-          <p class="project-description">${escape(info.description)}</p>
+          <p class="project-description">${escape(info.summary ?? info.description)}</p>
         </header>
         <ul class="tags">${tags(project.stack, assetBase)}</ul>
-        <details class="project-details">
-          <summary>${escape(copy.details)}${icons.chevron}</summary>
-          <dl>${Object.entries(fields).filter(([, value]) => value).map(([key, value]) =>
-            "<div><dt>" + escape(copy[key]) + "</dt><dd>" + escape(value) + "</dd></div>").join("")}</dl>
-        </details>
-        ${references.length ? '<div class="project-links">' + references.join("") + "</div>" : ""}
+        <footer class="project-footer">
+          <details class="project-details">
+            <summary>${escape(copy.details)}${icons.chevron}</summary>
+            <p class="project-full-description">${escape(info.description)}</p>
+            <dl>${Object.entries(fields).filter(([, value]) => value).map(([key, value]) =>
+              "<div><dt>" + escape(copy[key]) + "</dt><dd>" + escape(value) + "</dd></div>").join("")}</dl>
+          </details>
+          ${references.length ? '<div class="project-links">' + references.join("") + "</div>" : ""}
+        </footer>
       </div>
     </article>`;
 }
@@ -198,7 +202,8 @@ await rm(staging, { recursive: true, force: true });
 await Promise.all(["en", "css"].map((directory) => mkdir(join(staging, directory), { recursive: true })));
 const files = {
   "index.html": page("fr"), "en/index.html": page("en"), "404.html": missing,
-  "css/style.css": (await read("css/color-themes.css")) + "\n" + (await read("css/style.css")),
+  "css/style.css": (await Promise.all(["color-themes.css", "style.css", "projects.css"].map((file) =>
+    read("css/" + file)))).join("\n"),
   "robots.txt": "User-agent: *\nAllow: /\n" + (base ? "Sitemap: " + new URL("sitemap.xml", base).href + "\n" : ""),
   "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     Object.values(urls ?? {}).map((url) => "<url><loc>" + escape(url) + "</loc></url>").join("") + "</urlset>\n"

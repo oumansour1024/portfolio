@@ -31,7 +31,7 @@
   "editorCaption": "Transformer les idées en solutions",
   "editorData": "Data",
   "editorAi": "IA",
-  "projectsTitle": "Projets sélectionnés",
+  "projectsTitle": "Mes projets",
   "projectsIntro": "Plateformes de données, moteurs de recommandation et assistants documentaires.",
   "filters": "Filtrer les projets",
   "categories": {
@@ -57,7 +57,8 @@
     "sd": {
       "label": "Plateforme de données · SIG",
       "name": "SD-KECH",
-      "description": "Plateforme d’analyse socio-démographique de Marrakech réunissant des données publiques, des cartes et des tableaux de bord.",
+      "summary": "Cartes et tableaux de bord des données socio-démographiques de Marrakech.",
+      "description": "Plateforme d’analyse et de visualisation des données socio-démographiques des quartiers de Marrakech combinant cartes interactives et tableaux de bord.",
       "problem": "Explorer et comparer des indicateurs locaux dispersés entre différentes sources.",
       "solution": "Réunir les données publiques dans une plateforme d’analyse géographique interactive.",
       "architecture": "Django et Python pour l’application, PostgreSQL et PostGIS pour les données spatiales, Leaflet pour la cartographie.",
@@ -66,7 +67,8 @@
     "cine": {
       "label": "IA · Recommandation",
       "name": "CineMatch AI",
-      "description": "Moteur de recommandation de films et séries avec recherche sémantique et découverte conversationnelle.",
+      "summary": "Recommandations de films et séries par recherche sémantique et conversation.",
+      "description": "Moteur de recommandation de films et séries intégrant la recherche sémantique et une interface de découverte conversationnelle.",
       "problem": "Aider les utilisateurs à trouver des films et séries selon leurs goûts et leurs demandes.",
       "solution": "Combiner une interface conversationnelle, une recherche sémantique et des suggestions personnalisées.",
       "architecture": "Interface React, API FastAPI et composants LangChain, pgvector et Redis.",
@@ -76,7 +78,8 @@
     "doc": {
       "label": "IA · Recherche documentaire",
       "name": "IntelliDoc AI",
-      "description": "Assistant de questions-réponses qui retrouve et reclasse des passages de documents PDF avant de générer une réponse.",
+      "summary": "Assistant IA qui retrouve, reclasse et synthétise des passages de PDF.",
+      "description": "Assistant intelligent de questions-réponses capable d’extraire, de réorganiser (rerank) et de synthétiser des passages précis depuis des documents PDF.",
       "problem": "Retrouver une information précise dans un ensemble de documents PDF.",
       "solution": "Utiliser la génération augmentée par récupération (RAG) pour interroger le contenu des PDF.",
       "architecture": "Interface React, API FastAPI, recherche vectorielle avec Chroma et stockage PostgreSQL.",

@@ -36,7 +36,7 @@ test("switches languages, keeps the section and remembers the preference", async
   await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en\/#projects$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { name: "Selected projects" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Selected Projects" })).toBeVisible();
   await page.goto("./");
   await expect(page).toHaveURL(/\/en\/$/);
   await page.getByRole("link", { name: "Français" }).click();
@@ -80,6 +80,27 @@ test("filters projects and expands technical details", async ({ page }) => {
   for (const category of ["Génie logiciel", "Full Stack", "Tous"]) {
     await filters.getByRole("button", { name: category }).click();
     await expect(cards).toHaveCount(3);
+  }
+});
+
+test("keeps project cards and banners equal with one, two, or three columns", async ({ page }) => {
+  await page.goto("./#projects");
+  const cards = page.locator(".project:visible");
+  await expect(cards).toHaveCount(3);
+
+  for (const [width, rows] of [[320, 3], [768, 2], [1440, 1]]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await cards.evaluateAll((items) => items.map((card) => {
+      const bounds = card.getBoundingClientRect();
+      return {
+        top: Math.round(bounds.top),
+        height: Math.round(bounds.height),
+        banner: card.querySelector(".project-art").offsetHeight
+      };
+    }));
+    expect(new Set(layout.map((card) => card.top)).size, width + "px rows").toBe(rows);
+    expect(new Set(layout.map((card) => card.height)).size, width + "px card heights").toBe(1);
+    expect(layout.map((card) => card.banner)).toEqual([190, 190, 190]);
   }
 });
 

@@ -31,7 +31,7 @@
   "editorCaption": "Turning ideas into solutions",
   "editorData": "Data",
   "editorAi": "AI",
-  "projectsTitle": "Selected projects",
+  "projectsTitle": "Selected Projects",
   "projectsIntro": "Data platforms, recommendation engines and document assistants.",
   "filters": "Filter projects",
   "categories": {
@@ -57,7 +57,8 @@
     "sd": {
       "label": "Data platform · GIS",
       "name": "SD-KECH",
-      "description": "A socio-demographic analytics platform for Marrakech combining public datasets, maps and dashboards.",
+      "summary": "Interactive maps and dashboards for Marrakech’s socio-demographic data.",
+      "description": "A platform for analysing and visualising socio-demographic data across Marrakech neighbourhoods with interactive maps and dashboards.",
       "problem": "Explore and compare local indicators scattered across different sources.",
       "solution": "Bring public data into one platform for interactive geographic analysis.",
       "architecture": "Django and Python for the application, PostgreSQL and PostGIS for spatial data, and Leaflet for maps.",
@@ -66,7 +67,8 @@
     "cine": {
       "label": "AI · Recommendation",
       "name": "CineMatch AI",
-      "description": "A movie and TV recommendation engine with semantic search and conversational discovery.",
+      "summary": "Film and TV recommendations through semantic search and conversation.",
+      "description": "A film and TV recommendation engine combining semantic search with a conversational discovery interface.",
       "problem": "Help users find films and series based on their preferences and requests.",
       "solution": "Combine a conversational interface with semantic search and personalised recommendations.",
       "architecture": "React interface, FastAPI API and components using LangChain, pgvector and Redis.",
@@ -76,7 +78,8 @@
     "doc": {
       "label": "AI · Document retrieval",
       "name": "IntelliDoc AI",
-      "description": "A question-answering assistant that retrieves and reranks passages from PDFs before generating an answer.",
+      "summary": "An AI assistant that retrieves, reranks and summarises passages from PDFs.",
+      "description": "An AI question-answering assistant that extracts, reranks and synthesises relevant passages from PDF documents.",
       "problem": "Find specific information across a collection of PDF documents.",
       "solution": "Use retrieval-augmented generation (RAG) to answer questions about PDF contents.",
       "architecture": "React interface, FastAPI API, Chroma vector search and PostgreSQL storage.",

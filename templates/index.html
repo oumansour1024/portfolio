@@ -22,32 +22,32 @@
           <g class="ao-network">
             <g class="ao-network-hover">
               <g class="ao-connections">
-                <circle cx="60" cy="60" r="46" opacity="0.5"></circle>
-                <circle cx="60" cy="60" r="32" opacity="0.6"></circle>
-                <polygon points="60,14 92.5,27.5 106,60 92.5,92.5 60,106 27.5,92.5 14,60 27.5,27.5" opacity="0.65"></polygon>
-                <path d="M60 14 82.6 37.4 M92.5 27.5 60 28 M92.5 27.5 92 60 M106 60 82.6 37.4 M106 60 82.6 82.6 M92.5 92.5 92 60 M60 106 82.6 82.6 M27.5 92.5 37.4 82.6 M14 60 37.4 37.4 M27.5 27.5 60 28"></path>
+                <circle cx="60" cy="60" r="46"></circle>
+                <circle cx="60" cy="60" r="32"></circle>
+                <polygon points="60,14 92.5,27.5 106,60 92.5,92.5 60,106 27.5,92.5 14,60 27.5,27.5"></polygon>
+                <path d="M60 14 106 60 60 106 14 60Z M27.5 27.5h65v65h-65Z"></path>
+                <path d="M60 14v14 M106 60H92 M60 106V92 M14 60h14 M27.5 27.5l9.9 9.9 M92.5 27.5l-9.9 9.9 M92.5 92.5l-9.9-9.9 M27.5 92.5l9.9-9.9"></path>
               </g>
               <g class="ao-nodes">
-                <circle cx="60" cy="14" r="4.5"></circle>
-                <circle cx="27.5" cy="27.5" r="4.5"></circle>
-                <circle cx="14" cy="60" r="4.5"></circle>
-                <circle cx="27.5" cy="92.5" r="4.5"></circle>
-                <circle cx="60" cy="106" r="4.5"></circle>
-                <circle cx="92.5" cy="92.5" r="4.5"></circle>
+                <circle cx="60" cy="14" r="3.8"></circle>
+                <circle cx="27.5" cy="27.5" r="3.8"></circle>
+                <circle cx="14" cy="60" r="3.8"></circle>
+                <circle cx="27.5" cy="92.5" r="3.8"></circle>
+                <circle cx="60" cy="106" r="3.8"></circle>
+                <circle cx="92.5" cy="92.5" r="3.8"></circle>
               </g>
               <g class="ao-active-nodes">
-                <circle cx="92.5" cy="27.5" r="4.8"></circle>
-                <circle cx="106" cy="60" r="4.8"></circle>
-                <circle cx="37.4" cy="37.4" r="3.2"></circle>
-                <circle cx="82.6" cy="37.4" r="3.2"></circle>
-                <circle cx="82.6" cy="82.6" r="3.2"></circle>
-                <circle cx="37.4" cy="82.6" r="3.2"></circle>
+                <circle cx="92.5" cy="27.5" r="3.8"></circle>
+                <circle cx="106" cy="60" r="3.8"></circle>
+                <circle cx="37.4" cy="37.4" r="2.7"></circle>
+                <circle cx="82.6" cy="37.4" r="2.7"></circle>
+                <circle cx="82.6" cy="82.6" r="2.7"></circle>
               </g>
             </g>
           </g>
-          <text class="ao-letters" x="60" y="63" text-anchor="middle" dominant-baseline="middle">{{initials}}</text>
+          <text class="ao-letters" x="60" y="60" text-anchor="middle" dominant-baseline="central">{{initials}}</text>
         </svg>
-        {{name}}
+        <span class="brand-name">{{name}}</span>
       </a>
       <ul class="nav-links desktop-links">{{links}}</ul>
       <div class="nav-controls">

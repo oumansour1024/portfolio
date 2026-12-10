@@ -34,7 +34,7 @@ jobs:
           PORTFOLIO_SITE_URL: https://example.invalid/portfolio/
 
   publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request'
     needs: validate
     runs-on: ubuntu-latest
     env:

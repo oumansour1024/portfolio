@@ -78,6 +78,7 @@
     "cine": {
       "label": "AI · Recommendation",
       "name": "CineMatch AI",
+      "imageAlt": "Recommended film details in CineMatch AI, including its poster and synopsis",
       "summary": "Film and TV recommendations through semantic search and conversation.",
       "description": "A film and TV recommendation engine combining semantic search with a conversational discovery interface.",
       "problem": "Help users find films and series based on their preferences and requests.",
@@ -99,6 +100,8 @@
   },
   "skillsTitle": "Technical skills",
   "skillsIntro": "Technologies used in my projects, coursework and practical assignments.",
+  "skillsPrevious": "Previous skills",
+  "skillsNext": "Next skills",
   "skills": {
     "languages": "Languages",
     "data": "Data Engineering",

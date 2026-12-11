@@ -78,6 +78,7 @@
     "cine": {
       "label": "IA · Recommandation",
       "name": "CineMatch AI",
+      "imageAlt": "Fiche d’un film recommandé dans CineMatch AI, avec son affiche et son synopsis",
       "summary": "Recommandations de films et séries par recherche sémantique et conversation.",
       "description": "Moteur de recommandation de films et séries intégrant la recherche sémantique et une interface de découverte conversationnelle.",
       "problem": "Aider les utilisateurs à trouver des films et séries selon leurs goûts et leurs demandes.",
@@ -99,6 +100,8 @@
   },
   "skillsTitle": "Compétences techniques",
   "skillsIntro": "Technologies utilisées dans mes projets, mes travaux pratiques et ma formation.",
+  "skillsPrevious": "Compétences précédentes",
+  "skillsNext": "Compétences suivantes",
   "skills": {
     "languages": "Langages",
     "data": "Data Engineering",

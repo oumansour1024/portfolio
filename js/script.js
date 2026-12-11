@@ -1,5 +1,6 @@
 import { initNavigation } from "./navigation.js";
 import { initProjects } from "./projects.js";
+import { initSkills } from "./skills.js";
 
 function store(key, value) {
   try {
@@ -83,5 +84,6 @@ initLanguage();
 initTheme();
 initNavigation();
 initProjects();
+initSkills();
 initCopy();
 document.getElementById("year").textContent = new Date().getFullYear();

@@ -130,6 +130,23 @@ test("opens the SD-KECH gallery and navigates with buttons and keyboard", async 
   await expect(trigger).toBeFocused();
 });
 
+test("navigates the Data Engineering filmstrip at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./#skills");
+  const track = page.getByRole("list", { name: "Data Engineering", exact: true });
+  const previous = page.getByRole("button", { name: "Compétences précédentes · Data Engineering", exact: true });
+  const next = page.getByRole("button", { name: "Compétences suivantes · Data Engineering", exact: true });
+
+  await expect(track.getByRole("listitem")).toHaveCount(5);
+  await expect(previous).toHaveAttribute("aria-disabled", "true");
+  await next.focus();
+  await page.keyboard.press("Enter");
+  await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  await previous.click();
+  await expect(previous).toHaveAttribute("aria-disabled", "true");
+});
+
 test("copies the professional email address", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("./#contact");

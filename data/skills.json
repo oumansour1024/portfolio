@@ -1,17 +1,17 @@
 {
-  "languages": [
-    "Python",
-    "Java",
-    "SQL",
-    "JavaScript",
-    "TypeScript"
-  ],
   "data": [
     "PySpark",
     "Apache Airflow",
     "ETL / ELT",
     "Data Warehousing",
     "dbt"
+  ],
+  "languages": [
+    "Python",
+    "Java",
+    "SQL",
+    "JavaScript",
+    "TypeScript"
   ],
   "databases": [
     "PostgreSQL",

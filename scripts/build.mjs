@@ -176,6 +176,28 @@ function card(project, copy, assetBase) {
     </article>`;
 }
 
+function skillRibbon(id, tools, copy, assetBase) {
+  const name = escape(copy.skills[id]);
+  const track = "skill-track-" + escape(id);
+  return `
+    <article class="skill">
+      <header class="skill-header">
+        <h3 class="skill-heading" id="${track}-title">${disciplineIcon(id, assetBase)}${name}</h3>
+        <div class="skill-controls" hidden>
+          <button type="button" class="control" data-step="-1" aria-controls="${track}"
+            aria-label="${escape(copy.skillsPrevious)} · ${name}">${icons.previous}</button>
+          <button type="button" class="control" data-step="1" aria-controls="${track}"
+            aria-label="${escape(copy.skillsNext)} · ${name}">${icons.next}</button>
+        </div>
+      </header>
+      <div class="skill-film">
+        <ul class="skill-track" id="${track}" tabindex="0" aria-labelledby="${track}-title">
+          ${tags(tools, assetBase)}
+        </ul>
+      </div>
+    </article>`;
+}
+
 function page(lang) {
   const dictionary = lang === "en" ? en : fr;
   const copy = {
@@ -218,10 +240,7 @@ function page(lang) {
       '<button type="button" class="control" data-filter="' + escape(id) + '" aria-pressed="' +
       (id === "all") + '">' + escape(label) + '</button>').join(""),
     projects: projects.map((project) => card(project, copy, assetBase)).join(""),
-    skills: Object.entries(skills).map(([id, tools]) =>
-      '<article class="skill"><h3 class="skill-heading">' + disciplineIcon(id, assetBase) +
-      escape(copy.skills[id]) + '</h3><ul class="tags">' +
-      tags(tools, assetBase) + '</ul></article>').join(""),
+    skills: Object.entries(skills).map(([id, tools]) => skillRibbon(id, tools, copy, assetBase)).join(""),
     education: education.map((id) => {
       const item = copy.education[id];
       return '<li><div class="timeline-heading"><h3>' + escape(item.name) + '</h3>' +

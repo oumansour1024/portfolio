@@ -10,7 +10,7 @@
     "preview": "node scripts/preview.mjs",
     "lint:html": "html-validate dist/index.html dist/en/index.html dist/404.html",
     "lint:css": "stylelint \"css/*.css\"",
-    "lint:js": "node --check js/script.js && node --check js/navigation.js && node --check js/projects.js && node --check js/preferences.js && node --check scripts/build.mjs && node --check scripts/preview.mjs",
+    "lint:js": "node --check js/script.js && node --check js/navigation.js && node --check js/projects.js && node --check js/skills.js && node --check js/preferences.js && node --check scripts/build.mjs && node --check scripts/preview.mjs",
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
     "test": "playwright test"
   },

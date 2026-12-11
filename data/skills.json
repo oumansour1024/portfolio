@@ -44,7 +44,9 @@
     "Docker",
     "Git",
     "GitHub Actions",
-    "CI/CD"
+    "CI/CD",
+    "Linux",
+    "Bash"
   ],
   "analytics": [
     "Pandas",
